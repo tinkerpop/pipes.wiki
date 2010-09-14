@@ -162,3 +162,14 @@ Pipe<Edge,Vertex> pipe7 = new EdgeVertexPipe(EdgeVertexPipe.Step.IN_VERTEX);
 Pipe<Vertex,Vertex> pipe8 = new CollectionFilterPipe(pipe4.getSideEffect(),ComparisonFilterPipe.Filter.NOT_EQUALS);
 Pipe<Vertex,String> pipe9 = new PropertyPipe("name");
 Pipeline<Vertex,String> pipeline = new Pipeline<Vertex,String>(pipe1,pipe2,pipe3,pipe4,pipe5,pipe6,pipe7,pipe8,pipe9);
+
+==<hr/>==
+
+Gremlin supports the notion of getting both the edges (or vertices) from a vertex (or edge). This idea is demonstrated below.
+
+bc. ./bothE/bothV/@name
+
+bc. Pipe<Vertex,Edge> pipe1 = new VertexEdgePipe(VertexEdgePipe.Step.BOTH_EDGES);
+Pipe<Edge,Vertex> pipe2 = new EdgeVertexPipe(EdgeVertexPipe.Step.BOTH_VERTICES);
+Pipe<Vertex,String> pipe3 = new PropertyPipe("name");
+Pipeline<Vertex,String> pipeline = new Pipeline<Vertex,String>(pipe1,pipe2,pipe3);
