@@ -43,3 +43,5 @@ bc. public boolean testObject(T object) {
       return !this.storedCollection.contains(object);
   }
 }
+
+The @testObject()@ method defined above is a typical implementation.
