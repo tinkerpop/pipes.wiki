@@ -22,7 +22,7 @@ h2(#basic). Basic Gremlin-To-Pipe Mappings
 | @./@@@name@ | @PropertyPipe("name")@ | return the name property of the current element object |
 {background:#ddd}. | @.[@@@name='marko']@ | @PropertyFilterPipe ("name","marko",NOT_EQUAL)@ | filter out all elements with name property not equal to marko |
 | @.[@@@name!='marko']@ | @PropertyFilterPipe ("name","marko",EQUAL)@ | filter all elements with name property equal to marko |
-| @../@ | @OrFilterPipe(pipe)@ | if the pipe returns true, emit the object a step ago |
+| @../@ | @FutureFilterPipe(pipe)@ | if the pipe emits, emit the object a step ago |
 
 h2(#advanced). Advanced Gremlin-To-Pipe Mappings
 
@@ -88,7 +88,7 @@ bc. Pipe<Vertex, Edge> pipeA = new VertexEdgePipe(VertexEdgePipe.Step.OUT_EDGES)
 Pipe<Edge, Edge> pipeB = new LabelFilterPipe("created", ComparisonFilterPipe.Filter.NOT_EQUAL);
 Pipe<Edge, Vertex> pipeC = new EdgeVertexPipe(EdgeVertexPipe.Step.IN_VERTEX);
 Pipe<Vertex, Vertex> pipeD = new PropertyFilterPipe<Vertex, String>("name", "lop", ComparisonFilterPipe.Filter.NOT_EQUAL);
-Pipe<Vertex, Vertex> pipe1 = new OrFilterPipe<Vertex>(new HasNextPipe<Vertex>(new Pipeline<Vertex, Vertex>(pipeA, pipeB, pipeC, pipeD)));
+Pipe<Vertex, Vertex> pipe1 = new FutureFilterPipe<Vertex>(new Pipeline<Vertex, Vertex>(pipeA, pipeB, pipeC, pipeD));
 Pipe<Vertex, String> pipe2 = new PropertyPipe<Vertex, String>("name");
 Pipeline<Vertex, String> pipeline = new Pipeline<Vertex, String>(pipe1, pipe2);
 
