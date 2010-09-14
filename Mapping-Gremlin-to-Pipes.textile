@@ -1,0 +1,13 @@
+"Gremlin":http://gremlin.tinkerpop.com has a subset of the functionality that Pipes has. This cheat sheet demonstrates which Gremlin expressions are analogous to which Pipes. Note that there are many more Pipes that what are presented here. Please review the Pipes JavaDoc for a review of all provided Pipes.
+
+|_. gremlin |_. pipes |_. description |
+{background:#ddd}. | @.@ | @IdentityPipe@ | return the current object |
+| @./outE@ | @VertexEdgePipe(Step.OUT_EDGES)@ | return the out edges of the current vertex object |
+{background:#ddd}. | @./inE@ | @VertexEdgePipe(Step.IN_EDGES)@ | return the in edges of the current vertex object |
+| @./inV@ | @EdgeVertexPipe(Step.IN_VERTEX)@ | return the in vertex of the current edge object |
+{background:#ddd}. | @./outV@ | @EdgeVertexPipe(Step.OUT_VERTEX)@ | return the out vertex of the current edge object |
+| @[@@label='friend']@ | @LabelFilterPipe("friend",false)@ | filter out all edges with label not equal to friend |
+{background:#ddd}. | @[@@label!='friend']@ | @LabelFilterPipe("friend",true)@ | filter out all edges with label equal to friend |
+| @./@@name@ | @PropertyPipe("name")@ | return the name property of the current element object |
+{background:#ddd}. | @[@@name='marko']@ | @PropertyFilterPipe("marko",true)@ | filter out all elements with name property equal to friend |
+| @[@@name!='marko']@ | @PropertyFilterPipe("marko",false)@ | filter out all elements with name property not equal to friend |
