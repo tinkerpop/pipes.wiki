@@ -1,6 +1,6 @@
 !http://github.com/tinkerpop/pipes/raw/master/doc/images/gremlin-pipe.png!
 
-"Gremlin":http://gremlin.tinkerpop.com maintains a subset of the functionality that is available through Pipes. Pipes, when used in the context of "property graph":http://wiki.github.com/tinkerpop/blueprints/property-graph-model traversals, is like "2D Gremlin." The figure below elucidates this idea. Because Pipes allows for the branching and merging of pipelines, its possible branch and merge paths and thus, Pipes is best understood as being represented on a 2D canvas. Such constructions in Gremlin would require multiple lines or a heavy @../@ type of expression.
+"Gremlin":http://gremlin.tinkerpop.com maintains a subset of the functionality that is available through Pipes. Pipes, when used in the context of "property graph":http://wiki.github.com/tinkerpop/blueprints/property-graph-model traversals, is like "2D Gremlin." The figure below elucidates this idea. Because Pipes allows for the branching and merging of pipelines, it's possible branch and merge paths and thus, Pipes is best understood as being represented on a 2D canvas. Such constructions in Gremlin would require multiple lines or a heavy @../@ type of expression.
 
 !http://github.com/tinkerpop/pipes/raw/master/doc/images/2D-gremlin.png!
 
