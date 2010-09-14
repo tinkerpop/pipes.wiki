@@ -1,0 +1,11 @@
+Pipes comes with a collection of pipes that can be used to traverse a "Blueprints":http://blueprints.tinkerpop.com enabled "property graph":http://wiki.github.com/tinkerpop/blueprints/property-graph-model. This section describes each property graph specific pipe.
+
+h3. @VertexEdgePipe implements Pipe<Vertex,Edge>@
+
+h3. @EdgeVertexPipe implements Pipe<Edge,Vertex>@
+
+h3. @LabelFilterPipe implements Pipe<Edge,Edge>@
+
+h3. @PropertyPipe<E> implements Pipe<Element,E>@
+
+h3. @PropertyFilterPipe<S extends Element> implements Pipe<Element,Element>@
