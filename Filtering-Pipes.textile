@@ -1,4 +1,4 @@
-A common pattern is the filtering of objects. This section discusses the basics of filtering and then explains the @ComparisonFilterPipe@ interface and its implementations.
+A common Pipes pattern is the filtering of objects. This section discusses the basics of filtering and then explains the @ComparisonFilterPipe@ interface and its implementations.
 
 # "Basic Filtering":#basic
 # "Comparison-Based Filtering":#comparison
@@ -27,3 +27,19 @@ bc. public class SampleFilterPipe<S> extends AbstractPipe<S, S> {
 The @processNextStart()@ method structure is a common pattern in filter-based pipes. In short, a @while(this.starts.hasNext())@ is evaluated until an incoming start/object meets the criteria and is returned. If there are no more starts and the criteria is not met, then a @NoSuchElementException@ is thrown.
 
 h2(#comparison). Comparison-Based Filtering
+
+There is an interface called @ComparisonFilterPipe<S,T>@. It consumes objects of type @S@ and checks some @T@ aspect of that object. If the check test passes, then the @S@ object is emitted, else it is filtered. There is an abstract class called @AbstractComparisonFilterPipe<S,T>@ that implements @ComparisonFilterPipe@. More specifically, it provides a standard implementation of @ComparisonFilterPipe.testObject(T object)@.
+
+bc. public boolean testObject(T object) {
+  if (null != this.storedObject) {
+    if (this.filter == Filter.ALLOW)
+      return this.storedObject.equals(object);
+    else
+      return !this.storedObject.equals(object);
+  } else {
+    if (this.filter == Filter.ALLOW)
+      return this.storedCollection.contains(object);
+    else
+      return !this.storedCollection.contains(object);
+  }
+}
