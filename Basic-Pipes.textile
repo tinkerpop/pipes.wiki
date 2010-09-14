@@ -1,6 +1,8 @@
 !http://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-plumber.png!
 
-A @Pipe<S,E>@ is a Java interface that extends both the @Iterable<E>@ and @Iterator<E>@ interface. A @Pipe<S,E>@ takes, as input, an iterator or iterable yielding objects of type @S@ and produces objects of type @E@. Here is a simple example demonstrating a single pipe that capitalizes the characters of the strings that come into it.
+A @Pipe<S,E>@ is a Java interface that extends both the @Iterable<E>@ and @Iterator<E>@ interface. A @Pipe<S,E>@ takes, as input, an iterator or iterable yielding objects of type @S@ and produces/emits objects of type @E@. The character "S" stands for "starts" and the character "E" stands for "ends". 
+
+Here is a simple example demonstrating a single pipe that capitalizes the characters of the strings that come into it.
 
 bc. Pipe<String,String> capsPipe = new CapitalizePipe();
 capsPipe.setStarts(Arrays.asList("this", "is", "the", "end."));
