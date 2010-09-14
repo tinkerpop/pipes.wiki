@@ -1,65 +1,14 @@
 Pipes is a Java-based, "data flow":http://en.wikipedia.org/wiki/Dataflow_programming framework for processing property graphs. While supporting a level of expressiveness analogous to "Gremlin":http://gremlin.tinkerpop.com, Pipes is pure Java. The benefits of this is that it is extremely fast. The drawbacks of this is that, due to Java’s verbosity, queries can be quite lengthy. This section will introduce the basic concepts behind Pipes and then compare it to Gremlin and “hand-written” Java models of graph query.
 
-# "Basic Concepts":#basic_concepts
-# "Graph Examples":#graph_examples
-** Co-Developers in Gremlin
-** Co-Developers in Java
-** Co-Developers in Pipes
-
-Please see the [[Pipes API]] for a review of the various Pipes that you can use to construct processing pipelines.
-
-h2(#basic_concepts). Basic Concepts
-
-A @Pipe<S,E>@ is a Java interface that extends the @Iterator<E>@ interface. A @Pipe<S,E>@ takes, as input, an iterator yielding objects of type @S@ and produces objects of type @E@. Here is a simple example demonstrating a single pipe that capitalizes the characters of the strings that come into it.
-
-bc. Pipe<String,String> capsPipe = new CapitalizePipe();
-capsPipe.setStarts(Arrays.asList("this", "is", "the", "end."));
-while(capsPipe.hasNext()) {
-  System.out.print(capPipe.next() + " ");
-}
-
-This pipe will produce the following output.
-
-bc. THIS IS THE END.
-
-Given that @Pipe<S,E>@ extends @Iterator<E>@, its possible to string together pipes to create a processing line.
-
-bc. Pipe<String,String> capsPipe = new CapitalizePipe();
-Pipe<String,Integer> countPipe = new CountPipe();
-capsPipe.setStarts(Arrays.asList("this", "is", "the", "end."));
-countPipe.setStarts(capsPipe);
-while(countPipe.hasNext()) {
-  System.out.print(countPipe.next() + " ");
-}
-
-If @CountPipe@ takes a @String@ and emits the number of characters in that @String@, then the previous code will yield the following output.
-
-bc. 4 2 3 4
-
-Realize that the output of one pipe must be of the same type as the input of the next pipe. Given this requirement, chains of arbitrary complexity can be created to allow for the pipelined processing of Java objects. The way in which pipes are created is through the method @Pipes.setStarts(Iterator<S> starts)@. Given that @Pipe<S,E>@ extends @Iterator<E>@, The @E@ of the first pipe becomes the @S@ of the second pipe. In order to make it easier to create chains of pipes, there is a handy @Pipeline<S,E>@ class. This class implements @Pipe<S,E>@ and thus, @Pipeline<S,E>@ objects can be combined like any other pipe (i.e. you can create pipelines of pipelines). Here is an example using a @Pipeline<S,E>@ object.
-
-bc. Pipe<String,String> capsPipe = new CapitalizePipe();
-Pipe<String,Integer> countPipe = new CountPipe();
-Pipe<Integer,String> wordPipe = new WordPipe();
-Pipeline<String,String> pipeline = new Pipeline<String,String>(Arrays.asList(capsPipe, countPipe, wordPipe);
-pipeline.setStarts(Arrays.asList("this", "is", "the", "end."));
-while(pipeline.hasNext()) {
-  System.out.print(pipeline.next() + " ");
-}
-
-Assuming that @WordPipe@ emits the word version of an incoming integer, the pipeline will produce the following output.
-
-bc. four two three four
-
-That's Blueprints Pipes in a nutshell.
-
-h2(#graph_examples). Graph Examples
+# "Co-Developers in Gremlin":#gremlin
+# "Co-Developers in Java":#java
+# "Co-Developers in Pipes":#pipes
 
 This subsection presents a collection of graph traversals that yield equivalent results, but each have different syntax conventions. All examples determine the co-developers of a particular vertex. For review, the co-developers of person @A@ are those people that have @created@ the same software as person @A@, but are themselves not person @A@ (as a person can not be a co-developer of his or herself). This idea is diagrammed below.
 
 !http://github.com/tinkerpop/gremlin/raw/master/doc/images/grammar-example-1.jpg!
 
-h3. Co-Developers in Gremlin
+h2(#gremlin). Co-Developers in Gremlin
 
 Expressing co-developers in "Gremlin":http://gremlin.tinkerpop.com is simple. 
 
@@ -77,7 +26,7 @@ gremlin> ./co-developer
 
 The main benefit of Gremlin is the ability to express graph traversals with a very simple syntax that is based on "XPath 1.0":http://www.w3.org/TR/xpath/. Gremlin provides a means to express traversals in a concise and easy to decipher syntax.
 
-h3. Co-Developers in Java
+h2(#java). Co-Developers in Java
 
 While Gremlin is expressive, its virtual machine currently rides atop of the Java virtual machine. For increased performance, it is best to write the query in Java. A typical "hand written" method that returns the co-developers of a vertex is defined as follows. Note that there are various ways to write this method. However, a typical @for@-loop based model is presented that is seen as a typical naive syntactic expression of such a traversal. 
 
@@ -97,7 +46,7 @@ bc. public static void coDevelopers(Vertex vertex) {
    }
 }  
 
-h3. Co-Developers in Pipes
+h2(#pipes). Co-Developers in Pipes
 
 In order to provide a balance between the syntactical convenience of Gremlin and the speed of execution of raw Java, Pipes was developed as an expressive, yet fast, Java framework for traversing a graph. The following code demonstrates how to express co-developers in Pipes.
 
