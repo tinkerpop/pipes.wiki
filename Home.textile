@@ -14,9 +14,7 @@ Pipes is a data flow framework written in Java 1.6+.[1] There are numerous Pipe 
 ** [[Graph Specific Pipes]]
 ** [[Mapping Gremlin to Pipes]]
 # Conclusion
-** [[Cheat Sheet]]
 ** [[Release Notes]]
-** [[Future Functionality]]
 
 ==<hr/>==
 
