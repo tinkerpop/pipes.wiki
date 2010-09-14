@@ -17,11 +17,11 @@ h2(#basic). Basic Gremlin-To-Pipe Mappings
 {background:#ddd}. | @./inE@ | @VertexEdgePipe(IN_EDGES)@ | return the in edges of the current vertex object |
 | @./inV@ | @EdgeVertexPipe(IN_VERTEX)@ | return the in vertex of the current edge object |
 {background:#ddd}. | @./outV@ | @EdgeVertexPipe(OUT_VERTEX)@ | return the out vertex of the current edge object |
-| @.[@@@label='friend']@ | @LabelFilterPipe ("friend",ALLOW)@ | filter out all edges with label not equal to friend |
-{background:#ddd}. | @.[@@@label!='friend']@ | @LabelFilterPipe ("friend",DISALLOW)@ | filter out all edges with label equal to friend |
+| @.[@@@label='friend']@ | @LabelFilterPipe ("friend",EQUALS)@ | filter out all edges with label not equal to friend |
+{background:#ddd}. | @.[@@@label!='friend']@ | @LabelFilterPipe ("friend",NOT_EQUALS)@ | filter out all edges with label equal to friend |
 | @./@@@name@ | @PropertyPipe("name")@ | return the name property of the current element object |
-{background:#ddd}. | @.[@@@name='marko']@ | @PropertyFilterPipe ("name","marko",ALLOW)@ | filter out all elements with name property not equal to marko |
-| @.[@@@name!='marko']@ | @PropertyFilterPipe ("name","marko",DISALLOW)@ | filter all elements with name property equal to marko |
+{background:#ddd}. | @.[@@@name='marko']@ | @PropertyFilterPipe ("name","marko",EQUALS)@ | filter out all elements with name property not equal to marko |
+| @.[@@@name!='marko']@ | @PropertyFilterPipe ("name","marko",NOT_EQUALS)@ | filter all elements with name property equal to marko |
 | @../@ | @HistoryPipe(buffer, filter)@ | for which objects are remaining, go back to what the objects were 1 step ago |
 
 h2(#advanced). Advanced Gremlin-To-Pipe Mappings
@@ -37,9 +37,41 @@ bc. ./outE[@label='friend']/inV/@name
 In Pipes, this is the following @Pipeline@:
 
 bc. Pipe<Vertex,Edge> pipe1 = new VertexEdgePipe(VertexEdgePipe.Step.OUT_EDGES);
-Pipe<Edge,Edge> pipe2 = new LabelFilterPipe("friend",ComparisonFilterPipe.Filter.ALLOW);
+Pipe<Edge,Edge> pipe2 = new LabelFilterPipe("friend",ComparisonFilterPipe.Filter.EQUALS);
 Pipe<Edge,Vertex> pipe3 = new EdgeVertexPipe(EdgeVertexPipe.Step.IN_VERTEX);
 Pipe<Vertex,String> pipe4 = new PropertyPipe("name");
 Pipeline<Vertex,String> pipeline = new Pipeline<Vertex,String>(pipe1,pipe2,pipe3,pipe4);
 
 ==<h2/>==
+
+In order to allow more than one type of label to pass through, @or@ is used in Gremlin.
+
+bc. ./outE[@label='friend' or @label='knows']/inV/@name
+
+In Pipes, this is the following @Pipeline@
+
+Pipe<Vertex,Edge> pipe1 = new VertexEdgePipe(VertexEdgePipe.Step.OUT_EDGES);
+Pipe<Edge,Edge> pipeA = new LabelFilterPipe("friend",ComparisonFilterPipe.Filter.EQUALS);
+Pipe<Edge,Edge> pipeB = new LabelFilterPipe("knows",ComparisonFilterPipe.Filter.EQUALS);
+Pipe<Edge,Edge> pipe1 = new OrFilterPipe(pipeA, pipeB);
+Pipe<Edge,Vertex> pipe3 = new EdgeVertexPipe(EdgeVertexPipe.Step.IN_VERTEX);
+Pipe<Vertex,String> pipe4 = new PropertyPipe("name");
+Pipeline<Vertex,String> pipeline = new Pipeline<Vertex,String>(pipe1,pipe2,pipe3,pipe4);
+
+==<h2/>==
+
+In order to test labels and properties, @or@ and @and@ are used in Gremlin.
+
+bc. ./outE[@label='friend' or (@label='knows' and @weight < 0.5)]/inV/@name
+
+In Pipes, this is the following @Pipeline@
+
+Pipe<Vertex,Edge> pipe1 = new VertexEdgePipe(VertexEdgePipe.Step.OUT_EDGES);
+Pipe<Edge,Edge> pipeA = new LabelFilterPipe("friend",ComparisonFilterPipe.Filter.EQUALS);
+Pipe<Edge,Edge> pipeB = new LabelFilterPipe("knows",ComparisonFilterPipe.Filter.EQUALS);
+Pipe<Edge,Edge> pipeC = new PropertyFilterPipe("weight",0.5,ComparisonFilterPipe.Filter.LESS_THAN) 
+Pipe<Edge,Edge> pipeD = new AndFilterPipe(pipeB, pipeC);
+Pipe<Edge,Edge> pipe2 = new OrFilterPipe(pipeA, pipeD);
+Pipe<Edge,Vertex> pipe3 = new EdgeVertexPipe(EdgeVertexPipe.Step.IN_VERTEX);
+Pipe<Vertex,String> pipe4 = new PropertyPipe("name");
+Pipeline<Vertex,String> pipeline = new Pipeline<Vertex,String>(pipe1,pipe2,pipe3,pipe4);
