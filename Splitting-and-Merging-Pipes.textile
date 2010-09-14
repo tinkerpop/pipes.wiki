@@ -1,0 +1,3 @@
+Up until this point, pipelines have been described as a series of linear pipes that take and input and emit an output. However, in many cases, its desirable to branch and converge pipelines. The pipes that branch are called *split pipes* (see @SplitPipe@). The pipes that converge are called *merge pipe* (see @MergePipe@). This section will demonstrate how to split and merge.
+
+ 
