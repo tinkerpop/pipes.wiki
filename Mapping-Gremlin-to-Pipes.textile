@@ -11,6 +11,18 @@
 | @.[@@@label='friend']@ | @LabelFilterPipe("friend",false)@ | filter out all edges with label not equal to friend |
 {background:#ddd}. | @.[@@@label!='friend']@ | @LabelFilterPipe("friend",true)@ | filter out all edges with label equal to friend |
 | @./@@@name@ | @PropertyPipe("name")@ | return the name property of the current element object |
-{background:#ddd}. | @.[@@@name='marko']@ | @PropertyFilterPipe("marko",true)@ | filter out all elements with name property equal to friend |
-| @.[@@@name!='marko']@ | @PropertyFilterPipe("marko",false)@ | filter out all elements with name property not equal to friend |
+{background:#ddd}. | @.[@@@name='marko']@ | @PropertyFilterPipe("marko",true)@ | filter out all elements with name property not equal to friend |
+| @.[@@@name!='marko']@ | @PropertyFilterPipe("marko",false)@ | filer all elements with name property equal to friend |
 | @../@ | @HistoryPipe(buffer, filter)@ | for which objects are remaining, go back to what the objects were 1 step ago |
+
+From these Pipes, a @Pipeline<S,E>@ can be constructed. For example, in Gremlin, to get the name of all the friends of the source vertex, evaluate the following expression:
+
+bc. ./outE[@label='friend']/inV/@name
+
+In Pipes, this is the following @Pipeline@:
+
+bc. Pipe<Vertex,Edge> pipe1 = new VertexEdgePipe(VertexEdgePipe.Step.OUT_EDGES);
+Pipe<Edge,Edge> pipe2 = new LabelFilterPipe(Arrays.asList("friend",false));
+Pipe<Edge,Vertex> pipe3 = new EdgeVertexPipe(EdgeVertexPipe.Step.IN_VERTEX);
+Pipe<Vertex,String> pipe4 = new PropertyPipe("name");
+Pipeline<Vertex,String> pipeline = new Pipeline<Vertex,String>(pipe1,pipe2,pipe3,pipe4);
