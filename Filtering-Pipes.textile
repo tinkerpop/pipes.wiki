@@ -7,9 +7,9 @@ A common Pipes pattern is the filtering of objects. This section discusses the b
 
 h2(#basic). Basic Filtering
 
-A filter-based pipe will consume objects and either emit them or not. If they are *not emitted*, then they are considered *filtered* by the pipe. A useful interface to implement that describes this behavior is @FilterPipe<S> extends Pipe<S,S>@. A basic filter is defined below. This pipe is called @SampleFilterPipe@ and it comes with the Pipes distribution. @SampleFilterPipe@ will only allow a consumed object to be emitted if a biased coin toss lands on "heads." At the extremes, if @bias@ is 0.0 then no incoming objects are emitted and if @bias@ is 1.0 then every incoming object is emitted.
+A filter-based pipe will consume objects and either emit them or not. If they are *not emitted*, then they are considered *filtered* by the pipe. A useful interface to implement that describes this behavior is @FilterPipe<S> extends Pipe<S,S>@. A basic filter is defined below. This pipe is called @RandomFilterPipe@ and it comes with the Pipes distribution. @RandomFilterPipe@ will only allow a consumed object to be emitted if a biased coin toss lands on "heads." At the extremes, if @bias@ is 0.0 then no incoming objects are emitted and if @bias@ is 1.0, then every incoming object is emitted.
 
-bc. public class SampleFilterPipe<S> extends AbstractPipe<S, S> implements FilterPipe<S> {
+bc. public class RandomFilterPipe<S> extends AbstractPipe<S, S> implements FilterPipe<S> {
     private static final Random RANDOM = new Random();
     private final double bias;
     public SampleFilterPipe(final double bias) {
@@ -26,11 +26,11 @@ bc. public class SampleFilterPipe<S> extends AbstractPipe<S, S> implements Filte
     }
 }
 
-The @processNextStart()@ method structure is a common pattern in filter-based pipes. In short, a @while(this.starts.hasNext())@ is evaluated until an incoming start/object meets the criteria and is returned (i.e. emitted). If there are no more starts and the criteria is not met, then a @NoSuchElementException@ is thrown.
+The @processNextStart()@ method structure above is a common pattern in filter-based pipes. In short, a @while(this.starts.hasNext())@ is evaluated until an incoming start/object meets the criteria and is returned (i.e. emitted). If there are no more starts and the criteria is not met, then a @NoSuchElementException@ is thrown. Beware of using recursion to accomplish a similar behavior. As the amount of data grows that is streaming through a process graph, recursion-based methods can easily yield a @StackOverflowError@.
 
 h2(#comparison). Comparison-Based Filtering
 
-More complicated filters can be created. These filters usually check properties of an object to determine whether to emit them or not. These properties can an object's reference (i.e. object pointer) or its fields. There is an interface called @ComparisonFilterPipe<S,T>@. It consumes objects of type @S@ and checks some @T@ aspect/property of that object. If the check passes, then the @S@ object is emitted, else it is filtered. @ComparisonFilterPipe@ has the following signature:
+More complicated filters can be created than what was presented above. These filters usually check properties of an object to determine whether to emit them or not. These properties can be an object's reference (i.e. object pointer), its fields, etc. There is an interface called @ComparisonFilterPipe<S,T>@. Implementations of this interface consume objects of type @S@ and checks some @T@ aspect/property of that object. If the check passes (returns @true), then the @S@ object is emitted, else it is filtered. @ComparisonFilterPipe@ has the following signature:
 
 bc. public interface ComparisonFilterPipe<S, T> extends FilterPipe<S> {
     public enum Filter {
@@ -41,7 +41,7 @@ bc. public interface ComparisonFilterPipe<S, T> extends FilterPipe<S> {
 
 The important method is @compareObjectProperty()@. This method returns @true@ if the object with the @T@ property is allowed to be emitted and @false@ if it should be filtered. 
 
-Next, there is an abstract class called @AbstractComparisonFilterPipe<S,T>@ that implements @ComparisonFilterPipe@. More specifically, it provides a standard implementation of @ComparisonFilterPipe.compareObjectProperty(T objectProperty)@. For most situations, this method is sufficient. However, if not, simply override the method with a sufficient implementation.
+Next, there is an abstract class called @AbstractComparisonFilterPipe<S,T>@ that implements @ComparisonFilterPipe@. More specifically, it provides a standard implementation of @ComparisonFilterPipe.compareObjectProperty(T objectProperty)@. For most situations, this method is sufficient. However, if not, simply override the method with an implementation that meets the requirements of the designed pipe.
 
 bc. public boolean compareObjectProperty(final T objectProperty) {
   switch (this.filter) {
