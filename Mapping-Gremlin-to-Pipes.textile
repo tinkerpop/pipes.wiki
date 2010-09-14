@@ -4,9 +4,12 @@
 
 !http://github.com/tinkerpop/pipes/raw/master/doc/images/2D-gremlin.png!
 
-==<hr/>==
-
 This cheat sheet demonstrates which Gremlin expressions are analogous to which Pipes. For the sake of brevity, many of the Pipe representations in the table below are abbreviated. Please review the Pipes JavaDoc for the appropriate constructors.
+
+# "Basic Gremlin-to-Pipe Mappings":#basic
+# "Advanced Gremlin-to-Pipe Mappings":#advanced
+
+h2(#basic). Basic Gremlin-To-Pipe Mappings
 
 |_. gremlin |_. pipes |_. description |
 {background:#ddd}. | @.@ | @IdentityPipe()@ | return the current object |
@@ -21,7 +24,13 @@ This cheat sheet demonstrates which Gremlin expressions are analogous to which P
 | @.[@@@name!='marko']@ | @PropertyFilterPipe ("name","marko",DISALLOW)@ | filter all elements with name property equal to marko |
 | @../@ | @HistoryPipe(buffer, filter)@ | for which objects are remaining, go back to what the objects were 1 step ago |
 
-From these Pipes, a @Pipeline<S,E>@ can be constructed. For example, in Gremlin, to get the name of all the friends of the source vertex, evaluate the following expression:
+h2(#advanced). Advanced Gremlin-To-Pipe Mappings
+
+From the Pipes presented above, a @Pipeline<S,E>@ can be constructed. This section will provide more complex Gremlin expressions and their respective representation in Pipes.
+
+==<h2/>==
+
+In Gremlin, to get the name of all the friends of the source vertex, evaluate the following expression:
 
 bc. ./outE[@label='friend']/inV/@name
 
@@ -32,3 +41,5 @@ Pipe<Edge,Edge> pipe2 = new LabelFilterPipe("friend",ComparisonFilterPipe.Filter
 Pipe<Edge,Vertex> pipe3 = new EdgeVertexPipe(EdgeVertexPipe.Step.IN_VERTEX);
 Pipe<Vertex,String> pipe4 = new PropertyPipe("name");
 Pipeline<Vertex,String> pipeline = new Pipeline<Vertex,String>(pipe1,pipe2,pipe3,pipe4);
+
+==<h2/>==
