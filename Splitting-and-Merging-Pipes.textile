@@ -12,7 +12,7 @@ void routeNext()
 
 With respect to @getSplit()@, there is one input to a @SplitPipe@, but many outputs. Each output is called a split and has a unique integer number. Connecting each split output to the input of another @Pipe@ yields a branching pipeline. With respect to @routeNext()@, when a particular split is pulled from (@next()@'d), it continues to call @routeNext()@ until an object is available for it to emit (or until no such element exists and an exception is thrown). This method is used internally to a @SplitPipe@ implementation to determine how incoming objects are partitioned into the outgoing splits.
 
-The following example is a @SplitPipe@ that takes integers between 0 and 9 and bins/buckets them into 3 ranges. Namely: [0-3], [4-6], and [7-9]. Each range is a split.
+The following example is a @SplitPipe@ that takes integers between 0 and 9 and bins/buckets them into 3 ranges. Namely: [0-3], [4-6], and [7-9]. Each range bin is a split.
 
 bc. public class ThreeBinSortSplitPipe extends AbstractSplitPipe<Integer> {
   public ThreeBinSortSplit() {
@@ -32,7 +32,7 @@ bc. public class ThreeBinSortSplitPipe extends AbstractSplitPipe<Integer> {
   }
 }
 
-The @roteNext()@ method of @ThreeBinSortSplitPipe@ routes its inputs to one of its three outputs. The following @main@ method demonstrate the behavior of each split.
+The @routeNext()@ method of @ThreeBinSortSplitPipe@ routes its inputs to one of its three outputs. The following @main@ method demonstrates the behavior of each split.
 
 bc. public static void main(String[] args) {
   List<Integer> numbers = Arrays.asList(1, 2, 3, 1, 1, 5, 9, 2, 0, 6, 8, 8);
@@ -68,11 +68,11 @@ Each incoming integer to @ThreeBinSortSplitPipe@ is routed to its appropriate sp
 
 h2(#merge). Merging a Pipeline
 
-A @MergePipe@ will take as input, multiple pipes and merge their outputs into a single stream of objects. There are different styles to merging. Sometimes its good to exhaustively @next()@ all the objects from one of the incoming pipes before moving onto the next. Other times, it might be desirable to @next()@ each of the incoming pipes in a round-robin fashion. Finally, there may be other styles of merge that are desired and can be implemented. The most important aspect of a @MergePipe@ is the following method:
+A @MergePipe@ will take as input multiple pipes and merge their outputs into a single stream of objects. There are different styles to merging. Sometimes its good to exhaustively @next()@ all the objects from one of the incoming pipes before moving onto the next. Other times, it might be desirable to @next()@ each of the incoming pipes in a round-robin fashion. Finally, there may be other styles of merge that are desired and can be implemented. The most important aspect of a @MergePipe@ is the following method:
 
 bc. public void setStarts(Iterator<Iterator<S>>)
 
-Given that a @MergePipe@ is merging many pipes and that a @Pipe@ extends @Iterator@, the starts of a @MergePipe@ is an iterator of iterators (i.e. pipes). This can be a bit confusing, but relatively straight forward in practice. The following example extends the @ThreeBinSortSplitPipe@ example from previous. Instead of @next()@ing each split, we will merge each split back into a single stream. However, before doing so, lets use @ProductPipe@ to append the respective splits number to the value at each split before merging. In short, @ProductPipe@ allows you to @Join.LEFT@ or @Join.RIGHT@ a value onto another value to create a @Pair@. The diagram below diagrams the pipeline that is represented in the code that follows.
+Given that a @MergePipe@ is merging many pipes and that a @Pipe@ extends @Iterator@, the start of a @MergePipe@ is an iterator of iterators (i.e. pipes). This can be a bit confusing, but relatively straight forward in practice. The following example extends the @ThreeBinSortSplitPipe@ example from the previous section on @SplitPipe@s. Instead of @next()@ing each split, we will merge each split back into a single stream. However, before doing so, lets use @ProductPipe@ to append the respective split's number to the integer value at each split before merging. In short, @ProductPipe@ allows you to @Join.LEFT@ or @Join.RIGHT@ a value onto another value to create a @ProductPipe.Pair@. The figure below diagrams the pipeline that is represented in the code that follows.
 
 !http://github.com/tinkerpop/pipes/raw/master/doc/images/split-merge-example.png!
 
