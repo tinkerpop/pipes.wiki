@@ -1,3 +1,5 @@
+!http://github.com/tinkerpop/pipes/raw/master/doc/images/duck-plumber.jpg!
+
 A common Pipes pattern is the filtering of objects. This section discusses the basics of filtering and then explains the @ComparisonFilterPipe@ interface and its implementations.
 
 # "Basic Filtering":#basic
@@ -55,4 +57,6 @@ bc. public boolean testObject(T objectProperty) {
   }
 }
 
-There are three fields for @AbstractComparisonFilterPipe@: @T storedObjectProperty@, @Collection<T> storedPropertyCollection@, and @enum Filter@. When constructing an instance of an @AbstractComparisonFilterPipe@, it is possible to pass either a @T@ object or a collection of @T@ objects (not both). For @T@ objects, this is used determine whether to @Filter.ALLOW@ or @Filter.DISALLOW@ the incoming object based upon whether the incoming object has a @T@ property that @equals()@ the @storedObjectProperty@ or if @storedPropertyCollection@ @contains()@ the incoming object property. Note: it many situations, such as @ObjectFilterPipe@, the "property" is the object to allow or disallow (in which case, the "property" is the object reference).
+There are three fields for @AbstractComparisonFilterPipe@: @T storedObjectProperty@, @Collection<T> storedPropertyCollection@, and @enum Filter@. When constructing an instance of an @AbstractComparisonFilterPipe@, it is possible to pass either a @T@ object or a collection of @T@ objects (not both). For @T@ objects, this is used determine whether to @Filter.ALLOW@ or @Filter.DISALLOW@ the incoming object based upon whether the incoming object has a @T@ property that @equals()@ the @storedObjectProperty@ or if @storedPropertyCollection@ @contains()@ the incoming object property. Note: it many situations, such as @ObjectFilterPipe@, the "property" is the object to allow or disallow (in which case, the "property" is the object reference). This idea is diagrammed below.
+
+!http://github.com/tinkerpop/pipes/raw/master/doc/images/filter-example.png!
