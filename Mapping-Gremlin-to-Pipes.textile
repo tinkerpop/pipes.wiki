@@ -16,7 +16,7 @@ This cheat sheet demonstrates which Gremlin expressions are analogous to which P
 {background:#ddd}. | @.[@@@label!='friend']@ | @LabelFilterPipe ("friend",DISALLOW)@ | filter out all edges with label equal to friend |
 | @./@@@name@ | @PropertyPipe("name")@ | return the name property of the current element object |
 {background:#ddd}. | @.[@@@name='marko']@ | @PropertyFilterPipe ("name","marko",ALLOW)@ | filter out all elements with name property not equal to marko |
-| @.[@@@name!='marko']@ | @PropertyFilterPipe ("name","marko",DISALLOW)@ | filer all elements with name property equal to marko |
+| @.[@@@name!='marko']@ | @PropertyFilterPipe ("name","marko",DISALLOW)@ | filter all elements with name property equal to marko |
 | @../@ | @HistoryPipe(buffer, filter)@ | for which objects are remaining, go back to what the objects were 1 step ago |
 
 From these Pipes, a @Pipeline<S,E>@ can be constructed. For example, in Gremlin, to get the name of all the friends of the source vertex, evaluate the following expression:
