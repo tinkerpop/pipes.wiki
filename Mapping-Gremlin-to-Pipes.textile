@@ -86,8 +86,8 @@ In Pipes, this is the following @Pipeline@, where the @BufferPipe@ is the max nu
 
 bc. BufferPipe<Vertex> pipe1 = new BufferPipe<Vertex>(1);
 Pipe<Vertex, Edge> pipe2 = new VertexEdgePipe(VertexEdgePipe.Step.OUT_EDGES);
-FilterPipe<Edge> pipe3 = new LabelFilterPipe("knows", ComparisonFilterPipe.Filter.EQUALS);
+Pipe<Edge,Edge> pipe3 = new LabelFilterPipe("knows", ComparisonFilterPipe.Filter.EQUALS);
 Pipe<Edge,Vertex> pipe4 = new EdgeVertexPipe(EdgeVertexPipe.Step.IN_VERTEX);
-HistoryPipe<Vertex,Vertex> pipe5 = new HistoryPipe<Vertex,Vertex>(pipe1, new PropertyFilterPipe<Vertex,String>("name","vadas",ComparisonFilterPipe.Filter.EQUALS));
+Pipe<Vertex,Vertex> pipe5 = new HistoryPipe<Vertex,Vertex>(pipe1, new PropertyFilterPipe<Vertex,String>("name","vadas",ComparisonFilterPipe.Filter.EQUALS));
 Pipe<Vertex,String> pipe6 = new PropertyPipe<Vertex,String>("name");
 Pipeline<Vertex,String> pipeline = new Pipeline<Vertex,String>(pipe1,pipe2,pipe3,pipe4,pipe5,pipe6);
