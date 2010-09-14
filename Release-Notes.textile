@@ -8,9 +8,9 @@ bc. <repository>
 
 ==<hr/>==
 
-!http://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-leaky-faucet.png!
+!http://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-leaky-pipe.png!
 
-h3. Version 0.1 (Leaky Faucet -- NOT OFFICIALLY RELEASED YET)
+h3. Version 0.1 (Leaky Pipe -- NOT OFFICIALLY RELEASED YET)
 
 bc. <dependency>
   <groupId>com.tinkerpop</groupId>
