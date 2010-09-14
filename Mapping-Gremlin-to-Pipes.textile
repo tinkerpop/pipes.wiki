@@ -119,3 +119,15 @@ Pipe<Edge,Edge> pipe2 = new RangeFilterPipe<Edge>(0,2);
 Pipe<Edge,Vertex> pipe3 = new EdgeVertexPipe(EdgeVertexPipe.Step.IN_VERTEX);
 Pipe<Vertex,String> pipe4 = new PropertyPipe<Vertex,String>("name");
 Pipeline<Vertex,String> pipeline = new Pipeline<Vertex,String>(pipe1, pipe2, pipe4, pipe4);
+
+==<hr/>==
+
+In Gremlin, to iterate over all of the vertices in a graph, the following expression is usually used:
+
+bc. $_g/V/@name
+
+In Pipes, this is the following @Pipeline@. Note that its possible to replace @ElementType.VERTEX@ with @ElementType.EDGE@ to iterate the edges of a graph as opposed to the vertices. Finally, though not possible as a one-liner in Gremlin, its possible to iterate over both edges and vertices using some sort of @MergePipe@.
+
+bc. Pipe<Graph,Vertex> pipe1 = new GraphElementPipe<Vertex>(GraphElementPipe.ElementType.VERTEX);
+Pipe<Vertex,String> pipe2 = new PropertyPipe<Vertex,String>("name");
+Pipeline<Graph,String> pipeline = new Pipeline<Graph,String>(pipe1, pipe2);
