@@ -32,31 +32,36 @@ h2(#comparison). Comparison-Based Filtering
 
 More complicated filters can be created. These filters usually check properties of an object to determine whether to emit them or not. These properties can an object's reference (i.e. object pointer) or its fields. There is an interface called @ComparisonFilterPipe<S,T>@. It consumes objects of type @S@ and checks some @T@ aspect/property of that object. If the check passes, then the @S@ object is emitted, else it is filtered. @ComparisonFilterPipe@ has the following signature:
 
-bc. public interface ComparisonFilterPipe<S,T> extends Pipe<S, S> {
+bc. public interface ComparisonFilterPipe<S, T> extends FilterPipe<S> {
     public enum Filter {
-        ALLOW, DISALLOW
+        EQUALS, NOT_EQUALS, GREATER_THAN, LESS_THAN, GREATER_THAN_EQUAL, LESS_THAN_EQUAL
     }
-    public boolean testObjectProperty(T objectProperty);
+    public boolean compareObjectProperty(T objectProperty);
 }
 
-The important method is @testObjectProperty()@. This method returns @true@ if the object with the @T@ property is allowed to be emitted and @false@ if it should be filtered. 
+The important method is @compareObjectProperty()@. This method returns @true@ if the object with the @T@ property is allowed to be emitted and @false@ if it should be filtered. 
 
-Next, there is an abstract class called @AbstractComparisonFilterPipe<S,T>@ that implements @ComparisonFilterPipe@. More specifically, it provides a standard implementation of @ComparisonFilterPipe.testObjectProperty(T objectProperty)@. For most situations, this method is sufficient. However, if not, simply override the method with a sufficient implementation.
+Next, there is an abstract class called @AbstractComparisonFilterPipe<S,T>@ that implements @ComparisonFilterPipe@. More specifically, it provides a standard implementation of @ComparisonFilterPipe.compareObjectProperty(T objectProperty)@. For most situations, this method is sufficient. However, if not, simply override the method with a sufficient implementation.
 
-bc. public boolean testObjectProperty(T objectProperty) {
-  if (null != this.storedObjectProperty) {
-    if (this.filter == Filter.ALLOW)
-      return this.storedObjectProperty.equals(object);
-    else
-      return !this.storedObjectProperty.equals(object);
-  } else {
-    if (this.filter == Filter.ALLOW)
-      return this.storedPropertyCollection.contains(object);
-    else
-      return !this.storedPropertyCollection.contains(object);
+bc. public boolean compareObjectProperty(final T objectProperty) {
+  switch (this.filter) {
+    case EQUALS:
+      return this.storedObjectProperty.equals(objectProperty);
+    case NOT_EQUALS:
+      return !this.storedObjectProperty.equals(objectProperty);
+    case GREATER_THAN:
+      return ((Comparable) objectProperty).compareTo(this.storedObjectProperty) == 1;
+    case LESS_THAN:
+      return ((Comparable) objectProperty).compareTo(this.storedObjectProperty) == -1;
+    case GREATER_THAN_EQUAL:
+      return ((Comparable) objectProperty).compareTo(this.storedObjectProperty) >= 0;
+    case LESS_THAN_EQUAL:
+      return ((Comparable) objectProperty).compareTo(this.storedObjectProperty) <= 0;
+    default:
+      return false;
   }
 }
 
-There are three fields for @AbstractComparisonFilterPipe@: @T storedObjectProperty@, @Collection<T> storedPropertyCollection@, and @enum Filter@. When constructing an instance of an @AbstractComparisonFilterPipe@, it is possible to pass either a @T@ object or a collection of @T@ objects (not both). For @T@ objects, this is used determine whether to @Filter.ALLOW@ or @Filter.DISALLOW@ the incoming object based upon whether the incoming object has a @T@ property that @equals()@ the @storedObjectProperty@ or if @storedPropertyCollection@ @contains()@ the incoming object property. Note: it many situations, such as @ObjectFilterPipe@, the "property" is the object to allow or disallow (in which case, the "property" is the object reference). This idea is diagrammed below.
+Note: it many situations, such as @ObjectFilterPipe@, the "property" is the object to allow or disallow (in which case, the "property" is the object reference). This idea is diagrammed below.
 
 !http://github.com/tinkerpop/pipes/raw/master/doc/images/filter-example.png!
