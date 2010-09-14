@@ -60,7 +60,7 @@ Pipeline<Vertex,String> pipeline = new Pipeline<Vertex,String>(pipe1,pipe2,pipe3
 
 ==<hr/>==
 
-Nested (parenthesized) @or@ and @and@ expressions looks as follows in Gremlin.
+Nested (parenthesized) @and@ and @or@ expressions look as follows in Gremlin.
 
 bc. ./outE[@label='friend' or (@label='knows' and @weight < 0.5)]/inV/@name
 
