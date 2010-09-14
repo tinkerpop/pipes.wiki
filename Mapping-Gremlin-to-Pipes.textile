@@ -22,7 +22,7 @@ bc. ./outE[@label='friend']/inV/@name
 In Pipes, this is the following @Pipeline@:
 
 bc. Pipe<Vertex,Edge> pipe1 = new VertexEdgePipe(VertexEdgePipe.Step.OUT_EDGES);
-Pipe<Edge,Edge> pipe2 = new LabelFilterPipe(Arrays.asList("friend",false));
+Pipe<Edge,Edge> pipe2 = new LabelFilterPipe(Arrays.asList("friend"),false);
 Pipe<Edge,Vertex> pipe3 = new EdgeVertexPipe(EdgeVertexPipe.Step.IN_VERTEX);
 Pipe<Vertex,String> pipe4 = new PropertyPipe("name");
 Pipeline<Vertex,String> pipeline = new Pipeline<Vertex,String>(pipe1,pipe2,pipe3,pipe4);
