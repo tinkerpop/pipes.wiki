@@ -7,9 +7,9 @@ A common Pipes pattern is the filtering of objects. This section discusses the b
 
 h2(#basic). Basic Filtering
 
-A filter-based pipe will consume objects and either emit them or not. If they are *not emitted*, then they are considered *filtered* by the pipe. A basic filter is defined below. This pipe is called @SampleFilterPipe@ and it comes with the Pipes distribution. @SampleFilterPipe@ will only allow a consumed object to be emitted if a biased coin toss lands on "heads." At the extremes, if @bias@ is 0.0 then no incoming objects are emitted and if @bias@ is 1.0 then every incoming object is emitted.
+A filter-based pipe will consume objects and either emit them or not. If they are *not emitted*, then they are considered *filtered* by the pipe. A useful interface to implement that describes this behavior is @FilterPipe<S> extends Pipe<S,S>@. A basic filter is defined below. This pipe is called @SampleFilterPipe@ and it comes with the Pipes distribution. @SampleFilterPipe@ will only allow a consumed object to be emitted if a biased coin toss lands on "heads." At the extremes, if @bias@ is 0.0 then no incoming objects are emitted and if @bias@ is 1.0 then every incoming object is emitted.
 
-bc. public class SampleFilterPipe<S> extends AbstractPipe<S, S> {
+bc. public class SampleFilterPipe<S> extends AbstractPipe<S, S> implements FilterPipe<S> {
     private static final Random RANDOM = new Random();
     private final double bias;
     public SampleFilterPipe(final double bias) {
