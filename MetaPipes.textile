@@ -4,7 +4,6 @@ A metapipe is a pipe "wraps" another pipe. MetaPipes are useful in that they can
 
 # "Pipelines":pipeline
 # "And/Or Pipes":andor
-# "FutureFilterPipe":future
 
 h2(#pipeline). Pipelines
 
@@ -30,7 +29,3 @@ while(pipe1.hasNext()) {
 The @System.out@ of the previous code is as follows.
 
 bc. 1...10...
-
-h2(#future). FutureFilterPipe
-
-The @FutureFilterPipe@ is a metapipe that will determine what to do with its current @S@ object based upon some internal pipe that it wraps. That is, the @FutureFilterPipe@ will evaluate the object within its wrapped pipe and then allow the object to be emitted if it passes the test of its internal pipe. ... TODO.
