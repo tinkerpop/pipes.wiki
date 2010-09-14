@@ -7,18 +7,18 @@ h2(#split). Splitting a Pipeline
 
 A @SplitPipe<S>@ takes objects of type @S@ and emits objects of type @S@. The important aspect of a @SplitPipe@ are the methods
 
-bc. Iterator<S> getSplit(int splitNumber)
-void fillNext(int requestingSplit)
+bc. Pipe<S,S> getSplit(int splitNumber)
+void routeNext()
 
-With respect to @getSplit()@, there is one input to a @SplitPipe@, but many outputs. Each output is called a split and has a unique integer number. Connecting each split output to the input of another @Pipe@ yields a branching pipeline. With respect to @fillNext()@, when a particular split is pulled from (@next()@'d), requests an item from the inputs. This method is used internally to a @SplitPipe@ implementation to determine how incoming objects are partitioned into the outgoing splits.
+With respect to @getSplit()@, there is one input to a @SplitPipe@, but many outputs. Each output is called a split and has a unique integer number. Connecting each split output to the input of another @Pipe@ yields a branching pipeline. With respect to @routeNext()@, when a particular split is pulled from (@next()@'d), it continues to call @routeNext()@ until an object is available for it to emit (or until no such element exists and an exception is thrown). This method is used internally to a @SplitPipe@ implementation to determine how incoming objects are partitioned into the outgoing splits.
 
 The following examples is a @SplitPipe@ that takes integers between 0 and 9 and bins/buckets them into 3 ranges. Each range is a split.
 
-bc. public class ThreeBinSortSplit extends AbstractSplitPipe<Integer> {
+bc. public class ThreeBinSortSplitPipe extends AbstractSplitPipe<Integer> {
   public ThreeBinSortSplit() {
     super(3);
   }
-  public void fillNext(final int requestingSplit) {
+  public void routeNext() {
     if (this.hasNext()) {
       Integer number = this.next();
       if (number < 4) {
@@ -31,5 +31,39 @@ bc. public class ThreeBinSortSplit extends AbstractSplitPipe<Integer> {
     }
   }
 }
+
+The @roteNext()@ method of @ThreeBinSortSplitPipe@ routes its inputs to one of its three outputs. The following @main@ method demonstrate the behavior of each split.
+
+bc. public static void main(String[] args) {
+  List<Integer> numbers = Arrays.asList(1, 2, 3, 1, 1, 5, 9, 2, 0, 6, 8, 8);
+  SplitPipe<Integer> pipe = new ThreeBinSortSplitPipe();
+  pipe.setStarts(numbers);
+  for (Integer number : pipe.getSplit(0)) {
+    System.out.println("split-0: " + number);
+  }
+  for (Integer number : pipe.getSplit(1)) {
+    System.out.println("split-1: " + number);
+  }
+  for (Integer number : pipe.getSplit(2)) {
+    System.out.println("split-2: " + number);
+  }
+}
+
+The @System.out@ after running @main@ looks as follows.
+
+bc. split-0: 1
+split-0: 2
+split-0: 3
+split-0: 1
+split-0: 1
+split-0: 2
+split-0: 0
+split-1: 5
+split-1: 6
+split-2: 9
+split-2: 8
+split-2: 8
+
+Each incoming integer to @ThreeBinSortSplitPipe@ is routed to its appropriate split.
 
 h2(#merge). Merging a Pipeline
