@@ -1,6 +1,6 @@
 !http://github.com/tinkerpop/pipes/raw/master/doc/images/gremlin-pipe.png!
 
-"Gremlin":http://gremlin.tinkerpop.com maintains a subset of the functionality in Pipes. This cheat sheet demonstrates which Gremlin expressions are analogous to which Pipes. Finally, for the sake of brevity, many of the Pipes representations are abbreviated. Please review the Pipes JavaDoc for the appropriate way to instantiate these Pipes. 
+"Gremlin":http://gremlin.tinkerpop.com maintains a subset of the functionality that is available through Pipes. This cheat sheet demonstrates which Gremlin expressions are analogous to which Pipes. Finally, for the sake of brevity, many of the Pipes representations are abbreviated. Please review the Pipes JavaDoc for the appropriate way to instantiate these Pipes. 
 
 |_. gremlin |_. pipes |_. description |
 {background:#ddd}. | @.@ | @IdentityPipe()@ | return the current object |
