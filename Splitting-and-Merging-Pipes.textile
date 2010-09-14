@@ -1,3 +1,14 @@
-Up until this point, pipelines have been described as a series of linear pipes that take and input and emit an output. However, in many cases, its desirable to branch and converge pipelines. The pipes that branch are called *split pipes* (see @SplitPipe@). The pipes that converge are called *merge pipe* (see @MergePipe@). This section will demonstrate how to split and merge.
+Up until this point, pipelines have been described as a series of linear pipes that take and input and emit an output. However, in many cases, its desirable to branch and converge pipelines. The pipes that branch are called *split pipes* (see @SplitPipe<S>@). The pipes that converge are called *merge pipe* (see @MergePipe<S>@). This section will demonstrate how to split and merge.
 
- 
+# "Splitting a Pipeline":#split
+# "Merging a Pipeline":#merge
+
+h2(#split). Splitting a Pipeline
+
+A @SplitPipe<S>@ takes objects of type @S@ and emits objects of type @S@. The important aspect of a @SplitPipe@ is the method
+
+bc. Iterator<S> getSplit(int splitNumber)
+
+There is one input to a @SplitPipe@, but many outputs. Each output is called a split. Connecting each split output to the input of another @Pipe@ yields a branching pipeline.
+
+h2(#merge). Merging a Pipeline
