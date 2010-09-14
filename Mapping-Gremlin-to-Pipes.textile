@@ -131,3 +131,17 @@ In Pipes, this is the following @Pipeline@. Note that its possible to replace @E
 bc. Pipe<Graph,Vertex> pipe1 = new GraphElementPipe<Vertex>(GraphElementPipe.ElementType.VERTEX);
 Pipe<Vertex,String> pipe2 = new PropertyPipe<Vertex,String>("name");
 Pipeline<Graph,String> pipeline = new Pipeline<Graph,String>(pipe1, pipe2);
+
+==<hr/>==
+
+Suppose an iteration from root vertex that is unknown until query time. This is done in Gremlin as such:
+
+bc. g:id('1')/outE/inV/@name
+
+In Pipes, this is the following @Pipeline@ with associated @setStarts()@ method, where @graph@ is equivalent to the graph variable @$_g@.
+
+bc. Pipe<Vertex,Edge> pipe1 = new VertexEdgePipe(VertexEdgePipe.Step.OUT_EDGES);
+Pipe<Edge,Vertex> pipe2 = new EdgeVertexPipe(EdgeVertexPipe.Step.IN_VERTEX);
+Pipe<Vertex,String> pipe3 = new PropertyPipe("name");
+Pipeline<Vertex,String> pipeline = new Pipeline<Vertex,String>(pipe1,pipe2,pipe3,pipe4);
+pipeline.setStarts(new SingleIterator<Vertex>(graph.getVertex("1"));
