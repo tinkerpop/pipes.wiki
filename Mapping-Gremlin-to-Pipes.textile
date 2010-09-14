@@ -28,7 +28,7 @@ h2(#advanced). Advanced Gremlin-To-Pipe Mappings
 
 From the Pipes presented above, a @Pipeline<S,E>@ can be constructed. This section will provide more complex Gremlin expressions and their respective representation in Pipes.
 
-==<h2/>==
+==<hr/>==
 
 In Gremlin, to get the name of all the friends of the source vertex, evaluate the following expression:
 
