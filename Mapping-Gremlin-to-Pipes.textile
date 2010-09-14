@@ -22,7 +22,7 @@ h2(#basic). Basic Gremlin-To-Pipe Mappings
 | @./@@@name@ | @PropertyPipe("name")@ | return the name property of the current element object |
 {background:#ddd}. | @.[@@@name='marko']@ | @PropertyFilterPipe ("name","marko",EQUALS)@ | filter out all elements with name property not equal to marko |
 | @.[@@@name!='marko']@ | @PropertyFilterPipe ("name","marko",NOT_EQUALS)@ | filter all elements with name property equal to marko |
-| @../@ | @HistoryPipe(buffer, filter)@ | for which objects are remaining, go back to what the objects were 1 step ago |
+| @../@ | @FutureFilterPipe(pipe)@ | for which objects are remaining, go back to what the objects were a pipe ago |
 
 h2(#advanced). Advanced Gremlin-To-Pipe Mappings
 
@@ -78,16 +78,16 @@ Pipeline<Vertex,String> pipeline = new Pipeline<Vertex,String>(pipe1,pipe2,pipe3
 
 ==<hr/>==
 
-In Gremlin, you can check a path and then go back to some previous path using @../@. For example, to retrieve the name of those vertices that know a vertex named vadas. 
+In Gremlin, you can check a path and then go back to some previous path using @../@. For example, to retrieve the name of those vertices that created a vertex named lop, the following Gremlin expression works.
 
-bc. ./outE[@label='knows']/inV[@name='vadas']/../@name
+bc. ./outE[@label='created']/inV[@name='lop']/../../@name
 
-In Pipes, this is the following @Pipeline@, where the @BufferPipe@ is the max number of objects to hold in the buffer.
+In Pipes, this is the following @Pipeline@.
 
-bc. BufferPipe<Vertex> pipe1 = new BufferPipe<Vertex>(1);
-Pipe<Vertex, Edge> pipe2 = new VertexEdgePipe(VertexEdgePipe.Step.OUT_EDGES);
-Pipe<Edge,Edge> pipe3 = new LabelFilterPipe("knows", ComparisonFilterPipe.Filter.EQUALS);
-Pipe<Edge,Vertex> pipe4 = new EdgeVertexPipe(EdgeVertexPipe.Step.IN_VERTEX);
-Pipe<Vertex,Vertex> pipe5 = new HistoryPipe<Vertex,Vertex>(pipe1, new PropertyFilterPipe<Vertex,String>("name","vadas",ComparisonFilterPipe.Filter.EQUALS));
-Pipe<Vertex,String> pipe6 = new PropertyPipe<Vertex,String>("name");
-Pipeline<Vertex,String> pipeline = new Pipeline<Vertex,String>(pipe1,pipe2,pipe3,pipe4,pipe5,pipe6);
+bc. Pipe<Vertex, Edge> pipeA = new VertexEdgePipe(VertexEdgePipe.Step.OUT_EDGES);
+Pipe<Edge, Edge> pipeB = new LabelFilterPipe("created", ComparisonFilterPipe.Filter.EQUALS);
+Pipe<Edge, Vertex> pipeC = new EdgeVertexPipe(EdgeVertexPipe.Step.IN_VERTEX);
+Pipe<Vertex, Vertex> pipeD = new PropertyFilterPipe<Vertex, String>("name", "lop", ComparisonFilterPipe.Filter.EQUALS);
+Pipe<Vertex, Vertex> pipe1 = new FutureFilterPipe<Vertex>(new Pipeline<Vertex, Vertex>(pipeA, pipeB, pipeC, pipeD));
+Pipe<Vertex, String> pipe2 = new PropertyPipe<Vertex, String>("name");
+Pipeline<Vertex, String> pipeline = new Pipeline<Vertex, String>(pipe1, pipe2);
