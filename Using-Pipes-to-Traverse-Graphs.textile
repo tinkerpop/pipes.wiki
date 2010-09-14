@@ -1,4 +1,4 @@
-Pipes is a Java-based, "data flow":http://en.wikipedia.org/wiki/Dataflow_programming framework for processing property graphs. While supporting a level of expressiveness analogous to "Gremlin":http://gremlin.tinkerpop.com, Pipes is pure Java. The benefits of this is that it is extremely fast. The drawbacks of this is that, due to Java’s verbosity, queries can be quite lengthy. This section will introduce the basic concepts behind Pipes and then compare it to Gremlin and “hand-written” Java models of graph query.
+Pipes is a Java-based, "data flow":http://en.wikipedia.org/wiki/Dataflow_programming framework for processing property graphs. While supporting a level of expressiveness analogous to (and beyond) "Gremlin":http://gremlin.tinkerpop.com, Pipes is pure Java. The benefits of this is that it is extremely fast. The drawbacks of this is that, due to Java’s verbosity, queries can be quite lengthy. This section will introduce the basic concepts behind Pipes and then compare it to Gremlin and “hand-written” Java models of graph query.
 
 # "Co-Developers in Gremlin":#gremlin
 # "Co-Developers in Java":#java
