@@ -143,5 +143,22 @@ In Pipes, this is the following @Pipeline@ with associated @setStarts()@ method,
 bc. Pipe<Vertex,Edge> pipe1 = new VertexEdgePipe(VertexEdgePipe.Step.OUT_EDGES);
 Pipe<Edge,Vertex> pipe2 = new EdgeVertexPipe(EdgeVertexPipe.Step.IN_VERTEX);
 Pipe<Vertex,String> pipe3 = new PropertyPipe("name");
-Pipeline<Vertex,String> pipeline = new Pipeline<Vertex,String>(pipe1,pipe2,pipe3,pipe4);
+Pipeline<Vertex,String> pipeline = new Pipeline<Vertex,String>(pipe1,pipe2,pipe3);
 pipeline.setStarts(new SingleIterator<Vertex>(graph.getVertex("1"));
+
+==<hr/>==
+
+Many times it is desirable to exclude particular elements (i.e. vertices or edges) from a traversal. For example, to locate the friends of the friends of a vertex, its usually the case that the 1st degree friends are not returned. This is accomplished in Gremlin as:
+
+bc. ./outE[@label='knows']/inV[g:assign('$x')]/outE[@label='knows']/inV[g:except($x)]/@name
+
+bc. Pipe<Vertex,Edge> pipe1 = new VertexEdgePipe(VertexEdgePipe.Step.OUT_EDGES);
+Pipe<Edge,Edge> pipe2 = new LabelFilterPipe("knows",ComparisonFilterPipe.Filter.EQUALS);
+Pipe<Edge,Vertex> pipe3 = new EdgeVertexPipe(EdgeVertexPipe.Step.IN_VERTEX);
+SideEffectPipe<Vertex,Vertex,Collection<Vertex>> pipe4 = new AggregatorPipe<Vertex>(new HashSet<Vertex>());
+Pipe<Vertex,Edge> pipe5 = new VertexEdgePipe(VertexEdgePipe.Step.OUT_EDGES);
+Pipe<Edge,Edge> pipe6 = new LabelFilterPipe("knows",ComparisonFilterPipe.Filter.EQUALS);
+Pipe<Edge,Vertex> pipe7 = new EdgeVertexPipe(EdgeVertexPipe.Step.IN_VERTEX);
+Pipe<Vertex,Vertex> pipe8 = new CollectionFilterPipe(pipe4.getSideEffect(),ComparisonFilterPipe.Filter.NOT_EQUALS);
+Pipe<Vertex,String> pipe9 = new PropertyPipe("name");
+Pipeline<Vertex,String> pipeline = new Pipeline<Vertex,String>(pipe1,pipe2,pipe3,pipe4,pipe5,pipe6,pipe7,pipe8,pipe9);
