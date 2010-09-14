@@ -60,7 +60,7 @@ Pipeline<Vertex,String> pipeline = new Pipeline<Vertex,String>(pipe1,pipe2,pipe3
 
 ==<hr/>==
 
-In order to test labels and properties, @or@ and @and@ are used in Gremlin.
+Nested (parenthesized) @or@ and @and@ expressions looks as follows in Gremlin.
 
 bc. ./outE[@label='friend' or (@label='knows' and @weight < 0.5)]/inV/@name
 
