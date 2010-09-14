@@ -30,38 +30,51 @@ The @processNextStart()@ method structure above is a common pattern in filter-ba
 
 h2(#comparison). Comparison-Based Filtering
 
-More complicated filters can be created than what was presented above. These filters usually check properties of an object to determine whether to emit them or not. These properties can be an object's reference (i.e. object pointer), its fields, etc. There is an interface called @ComparisonFilterPipe<S,T>@. Implementations of this interface consume objects of type @S@ and checks some @T@ aspect/property of that object. If the check passes (returns @true), then the @S@ object is emitted, else it is filtered. @ComparisonFilterPipe@ has the following signature:
+More complicated filters can be created than what was presented above. These filters usually check objects to determine whether to emit them or not. There is an interface called @ComparisonFilterPipe<S,T>@. Implementations of this interface consume objects of type @S@. If a check of that object passes (returns @true), then the @S@ object is emitted, else it is filtered. @ComparisonFilterPipe@ has the following signature:
 
 bc. public interface ComparisonFilterPipe<S, T> extends FilterPipe<S> {
     public enum Filter {
         EQUAL, NOT_EQUAL, GREATER_THAN, LESS_THAN, GREATER_THAN_EQUAL, LESS_THAN_EQUAL
     }
-    public boolean compareObjectProperty(T objectProperty);
+    public boolean compareObjects(T leftObject, T rightObject);
 }
 
-The important method is @compareObjectProperty()@. This method returns @true@ if the object with the @T@ property is allowed to be emitted and @false@ if it should be filtered. 
 
-Next, there is an abstract class called @AbstractComparisonFilterPipe<S,T>@ that implements @ComparisonFilterPipe@. More specifically, it provides a standard implementation of @ComparisonFilterPipe.compareObjectProperty(T objectProperty)@. For most situations, this method is sufficient. However, if not, simply override the method with an implementation that meets the requirements of the designed pipe.
+The important method is @compareObjects()@. This method returns @true@ if the left hand object is @EQUAL@, @NOT_EQUAL@, etc. to the right hand object.
 
-bc. public boolean compareObjectProperty(final T objectProperty) {
-  switch (this.filter) {
-    case EQUAL:
-      return !this.storedObjectProperty.equals(objectProperty);
-    case NOT_EQUAL:
-      return this.storedObjectProperty.equals(objectProperty);
-    case GREATER_THAN:
-      return ((Comparable) objectProperty).compareTo(this.storedObjectProperty) == -1;
-    case LESS_THAN:
-      return ((Comparable) objectProperty).compareTo(this.storedObjectProperty) == 1;
-    case GREATER_THAN_EQUAL:
-      return ((Comparable) objectProperty).compareTo(this.storedObjectProperty) <= 0;
-    case LESS_THAN_EQUAL:
-      return ((Comparable) objectProperty).compareTo(this.storedObjectProperty) >= 0;
-    default:
-      throw new RuntimeException("Invalid state as no valid filter was provided");
-  }
-}
+Next, there is an abstract class called @AbstractComparisonFilterPipe<S,T>@ that implements @ComparisonFilterPipe@. More specifically, it provides a standard implementation of @ComparisonFilterPipe.compareObjects()@. For most situations, this method is sufficient. However, if not, simply override the method with an implementation that meets the requirements of the designed pipe.
 
-Note: it many situations, such as @ObjectFilterPipe@, the "property" is the object to allow or disallow (in which case, the "property" is the object reference). This idea is diagrammed below.
+bc. public boolean compareObjects(final T leftObject, final T rightObject) {
+        switch (this.filter) {
+            case EQUAL:
+                if (null == leftObject)
+                    return rightObject == null;
+                return leftObject.equals(rightObject);
+            case NOT_EQUAL:
+                if (null == leftObject)
+                    return rightObject != null;
+                return !leftObject.equals(rightObject);
+            case GREATER_THAN:
+                if (null == leftObject || rightObject == null)
+                    return true;
+                return ((Comparable) leftObject).compareTo(rightObject) == 1;
+            case LESS_THAN:
+                if (null == leftObject || rightObject == null)
+                    return true;
+                return ((Comparable) leftObject).compareTo(rightObject) == -1;
+            case GREATER_THAN_EQUAL:
+                if (null == leftObject || rightObject == null)
+                    return true;
+                return ((Comparable) leftObject).compareTo(rightObject) >= 0;
+            case LESS_THAN_EQUAL:
+                if (null == leftObject || rightObject == null)
+                    return true;
+                return ((Comparable) leftObject).compareTo(rightObject) <= 0;
+            default:
+                throw new RuntimeException("Invalid state as no valid filter was provided");
+        }
+    }
+
+Note: it many situations, such as @ObjectFilterPipe@, the right hand object to allow or disallow is stored in the pipe and compared with each object passed through it.
 
 !http://github.com/tinkerpop/pipes/raw/master/doc/images/filter-example.png!
