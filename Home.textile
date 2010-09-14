@@ -5,6 +5,7 @@ Pipes is a data flow framework written in Java 1.6+.[1]
 ==<hr/>==
 
 # [[Introduction]]
+** [[Basic Pipelines]]
 # [[Using Pipes to Traverse Graphs]]
 # Conclusion
 ** Release Notes
