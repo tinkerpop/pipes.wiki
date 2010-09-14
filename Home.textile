@@ -1,6 +1,6 @@
 !http://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-logo.png!
 
-Pipes is a data flow framework written in Java 1.6+.[1]
+Pipes is a data flow framework written in Java 1.6+.[1] Pipes is a relatively complicated framework to work with. There are numerous Pipe processes that come with the main Pipes distribution. These Pipes perform various tasks from filtering, splitting, merging, traversing, etc. In general, the best way to learn about Pipes is through its JavaDoc. Thus, the documentation contained here is very slim and only provided to give the user a sense of how to construct Pipelines from Pipes.
 
 ==<hr/>==
 
@@ -8,8 +8,8 @@ Pipes is a data flow framework written in Java 1.6+.[1]
 ** [[Basic Pipelines]]
 # [[Using Pipes to Traverse Graphs]]
 # Conclusion
-** Release Notes
-** Future Functionality
+** [[Release Notes]]
+** [[Future Functionality]]
 
 ==<hr/>==
 
