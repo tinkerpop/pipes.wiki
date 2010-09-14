@@ -69,7 +69,7 @@ In Pipes, this is the following @Pipeline@
 bc. Pipe<Vertex,Edge> pipe1 = new VertexEdgePipe(VertexEdgePipe.Step.OUT_EDGES);
 FilterPipe<Edge> pipeA = new LabelFilterPipe("friend",ComparisonFilterPipe.Filter.NOT_EQUAL);
 FilterPipe<Edge> pipeB = new LabelFilterPipe("knows",ComparisonFilterPipe.Filter.NOT_EQUAL);
-FilterPipe<Edge> pipeC = new PropertyFilterPipe("weight",0.5,ComparisonFilterPipe.Filter.GREATER_THAN_EQUAL);
+FilterPipe<Edge> pipeC = new PropertyFilterPipe("weight",0.5,ComparisonFilterPipe.Filter.GREATER_THAN);
 FilterPipe<Edge> pipeD = new AndFilterPipe(new HasNextPipe<Edge>(pipeB), new HasNextPipe<Edge>(pipeC));
 FilterPipe<Edge> pipe2 = new OrFilterPipe(new HasNextPipe<Edge>(pipeA), new HasNextPipe<Edge>(pipeD));
 Pipe<Edge,Vertex> pipe3 = new EdgeVertexPipe(EdgeVertexPipe.Step.IN_VERTEX);
