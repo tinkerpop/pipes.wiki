@@ -4,6 +4,8 @@
 
 !http://github.com/tinkerpop/pipes/raw/master/doc/images/2D-gremlin.png!
 
+==<hr/>==
+
 This cheat sheet demonstrates which Gremlin expressions are analogous to which Pipes. For the sake of brevity, many of the Pipe representations in the table below are abbreviated. Please review the Pipes JavaDoc for the appropriate constructors.
 
 |_. gremlin |_. pipes |_. description |
