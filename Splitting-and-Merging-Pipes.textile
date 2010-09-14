@@ -5,10 +5,31 @@ Up until this point, pipelines have been described as a series of linear pipes t
 
 h2(#split). Splitting a Pipeline
 
-A @SplitPipe<S>@ takes objects of type @S@ and emits objects of type @S@. The important aspect of a @SplitPipe@ is the method
+A @SplitPipe<S>@ takes objects of type @S@ and emits objects of type @S@. The important aspect of a @SplitPipe@ are the methods
 
 bc. Iterator<S> getSplit(int splitNumber)
+void fillNext(int requestingSplit)
 
-There is one input to a @SplitPipe@, but many outputs. Each output is called a split. Connecting each split output to the input of another @Pipe@ yields a branching pipeline.
+With respect to @getSplit()@, there is one input to a @SplitPipe@, but many outputs. Each output is called a split and has a unique integer number. Connecting each split output to the input of another @Pipe@ yields a branching pipeline. With respect to @fillNext()@, when a particular split is pulled from (@next()@'d), requests an item from the inputs. This method is used internally to a @SplitPipe@ implementation to determine how incoming objects are partitioned into the outgoing splits.
+
+The following examples is a @SplitPipe@ that takes integers between 0 and 9 and bins/buckets them into 3 ranges. Each range is a split.
+
+bc. public class ThreeBinSortSplit extends AbstractSplitPipe<Integer> {
+  public ThreeBinSortSplit() {
+    super(3);
+  }
+  public void fillNext(final int requestingSplit) {
+    if (this.hasNext()) {
+      Integer number = this.next();
+      if (number < 4) {
+        this.splits.get(0).add(number);
+      } else if (number >= 4 && number < 7) {
+        this.splits.get(1).add(number);
+      } else {
+        this.splits.get(2).add(number);
+      }
+    }
+  }
+}
 
 h2(#merge). Merging a Pipeline
