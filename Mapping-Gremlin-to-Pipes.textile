@@ -42,7 +42,7 @@ Pipe<Edge,Vertex> pipe3 = new EdgeVertexPipe(EdgeVertexPipe.Step.IN_VERTEX);
 Pipe<Vertex,String> pipe4 = new PropertyPipe("name");
 Pipeline<Vertex,String> pipeline = new Pipeline<Vertex,String>(pipe1,pipe2,pipe3,pipe4);
 
-==<h2/>==
+==<hr/>==
 
 In order to allow more than one type of label to pass through, @or@ is used in Gremlin.
 
@@ -50,7 +50,7 @@ bc. ./outE[@label='friend' or @label='knows']/inV/@name
 
 In Pipes, this is the following @Pipeline@
 
-Pipe<Vertex,Edge> pipe1 = new VertexEdgePipe(VertexEdgePipe.Step.OUT_EDGES);
+bc. Pipe<Vertex,Edge> pipe1 = new VertexEdgePipe(VertexEdgePipe.Step.OUT_EDGES);
 Pipe<Edge,Edge> pipeA = new LabelFilterPipe("friend",ComparisonFilterPipe.Filter.EQUALS);
 Pipe<Edge,Edge> pipeB = new LabelFilterPipe("knows",ComparisonFilterPipe.Filter.EQUALS);
 Pipe<Edge,Edge> pipe1 = new OrFilterPipe(pipeA, pipeB);
@@ -58,7 +58,7 @@ Pipe<Edge,Vertex> pipe3 = new EdgeVertexPipe(EdgeVertexPipe.Step.IN_VERTEX);
 Pipe<Vertex,String> pipe4 = new PropertyPipe("name");
 Pipeline<Vertex,String> pipeline = new Pipeline<Vertex,String>(pipe1,pipe2,pipe3,pipe4);
 
-==<h2/>==
+==<hr/>==
 
 In order to test labels and properties, @or@ and @and@ are used in Gremlin.
 
@@ -66,7 +66,7 @@ bc. ./outE[@label='friend' or (@label='knows' and @weight < 0.5)]/inV/@name
 
 In Pipes, this is the following @Pipeline@
 
-Pipe<Vertex,Edge> pipe1 = new VertexEdgePipe(VertexEdgePipe.Step.OUT_EDGES);
+bc. Pipe<Vertex,Edge> pipe1 = new VertexEdgePipe(VertexEdgePipe.Step.OUT_EDGES);
 Pipe<Edge,Edge> pipeA = new LabelFilterPipe("friend",ComparisonFilterPipe.Filter.EQUALS);
 Pipe<Edge,Edge> pipeB = new LabelFilterPipe("knows",ComparisonFilterPipe.Filter.EQUALS);
 Pipe<Edge,Edge> pipeC = new PropertyFilterPipe("weight",0.5,ComparisonFilterPipe.Filter.LESS_THAN) 
