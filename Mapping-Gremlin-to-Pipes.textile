@@ -1,3 +1,5 @@
+!http://github.com/tinkerpop/pipes/raw/master/doc/images/gremlin-pipe.png!
+
 "Gremlin":http://gremlin.tinkerpop.com has a subset of the functionality that Pipes has. This cheat sheet demonstrates which Gremlin expressions are analogous to which Pipes. Finally, for the sake of brevity, many of the Pipes representations are abbreviated. Please review the Pipes JavaDoc for the appropriate way to instantiate these Pipes. 
 
 |_. gremlin |_. pipes |_. description |
