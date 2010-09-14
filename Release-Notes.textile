@@ -1,0 +1,21 @@
+All releases can be accessed through the TinkerPop Maven2 repository identified below.
+
+bc. <repository>
+  <id>tinkerpop-repository</id>
+  <name>TinkerPop Maven2 Repository</name>
+  <url>http://tinkerpop.com/maven2</url>
+</repository>
+
+==<hr/>==
+
+!http://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-leaky-faucet.png!
+
+h3. Version 0.1 (Leaky Faucet -- NOT OFFICIALLY RELEASED YET)
+
+bc. <dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>pipes</artifactId>
+  <version>0.1-SNAPSHOT</version>
+</dependency>
+
+* Initial release of the serial pipes implementation
