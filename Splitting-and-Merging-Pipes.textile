@@ -12,7 +12,7 @@ void routeNext()
 
 With respect to @getSplit()@, there is one input to a @SplitPipe@, but many outputs. Each output is called a split and has a unique integer number. Connecting each split output to the input of another @Pipe@ yields a branching pipeline. With respect to @routeNext()@, when a particular split is pulled from (@next()@'d), it continues to call @routeNext()@ until an object is available for it to emit (or until no such element exists and an exception is thrown). This method is used internally to a @SplitPipe@ implementation to determine how incoming objects are partitioned into the outgoing splits.
 
-The following examples is a @SplitPipe@ that takes integers between 0 and 9 and bins/buckets them into 3 ranges. Each range is a split.
+The following example is a @SplitPipe@ that takes integers between 0 and 9 and bins/buckets them into 3 ranges. Namely: [0-3], [4-6], and [7-9]. Each range is a split.
 
 bc. public class ThreeBinSortSplitPipe extends AbstractSplitPipe<Integer> {
   public ThreeBinSortSplit() {
