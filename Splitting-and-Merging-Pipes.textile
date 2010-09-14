@@ -49,6 +49,10 @@ bc. public static void main(String[] args) {
   }
 }
 
+The figure below diagrams the pipe construction.
+
+!http://github.com/tinkerpop/pipes/raw/master/doc/images/split-example.png!
+
 The @System.out@ after running @main@ looks as follows.
 
 bc. split-0: 1
