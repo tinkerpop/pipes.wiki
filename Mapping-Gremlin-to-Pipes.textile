@@ -10,7 +10,7 @@
 {background:#ddd}. | @./outV@ | @EdgeVertexPipe(Step.OUT_VERTEX)@ | return the out vertex of the current edge object |
 | @.[@@@label='friend']@ | @LabelFilterPipe("friend",false)@ | filter out all edges with label not equal to friend |
 {background:#ddd}. | @.[@@@label!='friend']@ | @LabelFilterPipe("friend",true)@ | filter out all edges with label equal to friend |
-| @./@@@@name@ | @PropertyPipe("name")@ | return the name property of the current element object |
+| @./@@@name@ | @PropertyPipe("name")@ | return the name property of the current element object |
 {background:#ddd}. | @.[@@@name='marko']@ | @PropertyFilterPipe("marko",true)@ | filter out all elements with name property equal to friend |
 | @.[@@@name!='marko']@ | @PropertyFilterPipe("marko",false)@ | filter out all elements with name property not equal to friend |
 | @../@ | @HistoryPipe(buffer, filter)@ | for which objects are remaining, go back to what the objects were 1 step ago |
