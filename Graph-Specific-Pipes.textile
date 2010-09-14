@@ -10,14 +10,14 @@ h2. @EdgeVertexPipe implements Pipe<Edge,Vertex>@
 
 An @EdgeVertexPipe@ takes edges an emits vertices adjacent to those edges. The constructor takes either a @Step.IN_VERTEX@ or @Step.OUT_VERTEX@.
 
-h2. @LabelFilterPipe implements Pipe<Edge,Edge>@
+h2. @LabelFilterPipe implements ComparisonFilterPipe<Edge, T>@
 
-A @LabelFilterPipe@ takes edges and emits edges. However, it will only allow (or disallow) those edges that have (or don't have) a provided @String@ label.
+A @LabelFilterPipe@ takes edges and emits edges. However, it will only allow (or disallow) those edges that compare (or don't compare) to the provided @String@ label.
 
 h2. @PropertyPipe implements Pipe<S extends Element,E>@
 
 A @PropertyPipe@ takes elements (vertices/edges) and emits properties of type @E@. The constructor takes a @String@ key denoting the property to retrieve from the incoming elements.
 
-h2. @PropertyFilterPipe implements Pipe<S extends Element, E extends Element>@
+h2. @PropertyFilterPipe implements ComparisonFilterPipe<S extends Element, T>@
 
-A @PropertyFilterPipe@ takes elements (vertices/edges) and emits elements. The constructor takes a @String@ key and value(s). The pipe will only allow (or disallow) those elements that have (or don't have) a key value equal to or contained in the provided value(s).
+A @PropertyFilterPipe@ takes elements (vertices/edges) and emits elements. The constructor takes a @String@ key and value. The pipe will only allow (or disallow) those elements that have (or don't have) a key value that passes the object comparison test.
