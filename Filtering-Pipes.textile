@@ -1,10 +1,29 @@
-A common pattern is the filtering of objects. This section discusses the basics of filtering and the @ComparisonFilterPipe@ interface and its implementations.
+A common pattern is the filtering of objects. This section discusses the basics of filtering and then explains the @ComparisonFilterPipe@ interface and its implementations.
 
 # "Basic Filtering":#basic
 # "Comparison-Based Filtering":#comparison
 
 h2(#basic). Basic Filtering
 
-A filter-based pipe will consume objects and either emit them or not. If they are not emitted, then they are considered filtered by the pipe. A basic filtering pipe is defined below.
+A filter-based pipe will consume objects and either emit them or not. If they are not emitted, then they are considered *filtered* by the pipe. A basic filtering pipe is defined below. This pipe is called @SampleFilterPipe@ and it comes with the Pipes distribution. This pipe will only allow a consumed object to be emitted if a biased coin toss lands on "heads."
+
+bc. public class SampleFilterPipe<S> extends AbstractPipe<S, S> {
+    private static final Random RANDOM = new Random();
+    private final double bias;
+    public SampleFilterPipe(double bias) {
+        this.bias = bias;
+    }
+    protected S processNextStart() {
+        while (this.starts.hasNext()) {
+            S s = this.starts.next();
+            if (bias >= RANDOM.nextDouble()) {
+                return s;
+            }
+        }
+        throw new NoSuchElementException();
+    }
+}
+
+The @processNextStart()@ method structure is a common pattern in filter-based pipes. In short, a @while(this.starts.hasNext())@ is evaluated until an incoming start/object meets the criteria and is returned. If there are no more starts and the criteria is not met, then a @NoSuchElementException@ is thrown.
 
 h2(#comparison). Comparison-Based Filtering
