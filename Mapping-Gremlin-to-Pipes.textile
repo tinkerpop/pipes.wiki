@@ -1,4 +1,4 @@
-"Gremlin":http://gremlin.tinkerpop.com has a subset of the functionality that Pipes has. This cheat sheet demonstrates which Gremlin expressions are analogous to which Pipes. Note that there are many more Pipes that what are presented here. Please review the Pipes JavaDoc for a review of all provided Pipes.
+"Gremlin":http://gremlin.tinkerpop.com has a subset of the functionality that Pipes has. This cheat sheet demonstrates which Gremlin expressions are analogous to which Pipes. Finally, for the sake of brevity, many of the Pipes representations are abbreviated. Please review the Pipes JavaDoc for the appropriate way to instantiate these Pipes. 
 
 |_. gremlin |_. pipes |_. description |
 {background:#ddd}. | @.@ | @IdentityPipe()@ | return the current object |
@@ -11,3 +11,4 @@
 | @./@@@name@ | @PropertyPipe("name")@ | return the name property of the current element object |
 {background:#ddd}. | @.[@@name='marko']@ | @PropertyFilterPipe("marko",true)@ | filter out all elements with name property equal to friend |
 | @.[@@name!='marko']@ | @PropertyFilterPipe("marko",false)@ | filter out all elements with name property not equal to friend |
+| @../@ | @HistoryPipe(buffer, filter)@ | for which objects are remaining, go back to what the objects were 1 step ago |
