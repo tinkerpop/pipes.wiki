@@ -1,6 +1,10 @@
 !http://github.com/tinkerpop/pipes/raw/master/doc/images/gremlin-pipe.png!
 
-"Gremlin":http://gremlin.tinkerpop.com maintains a subset of the functionality that is available through Pipes. This cheat sheet demonstrates which Gremlin expressions are analogous to which Pipes. For the sake of brevity, many of the Pipe representations in the table below are abbreviated. Please review the Pipes JavaDoc for the appropriate constructors.
+"Gremlin":http://gremlin.tinkerpop.com maintains a subset of the functionality that is available through Pipes. Pipes, when used in the context of "property graph":http://wiki.github.com/tinkerpop/blueprints/property-graph-model traversals, is like "2D Gremlin." The figure below demonstrates this notion. Because Pipes allows for the branching and merging of pipes, its possible branch and merge paths and thus, Pipes is best represented on a 2D canvas. Such constructions in Gremlin would require multiple lines or a heavy @../@ type of expression.
+
+!http://github.com/tinkerpop/pipes/raw/master/doc/images/2D-gremlin.png!
+
+This cheat sheet demonstrates which Gremlin expressions are analogous to which Pipes. For the sake of brevity, many of the Pipe representations in the table below are abbreviated. Please review the Pipes JavaDoc for the appropriate constructors.
 
 |_. gremlin |_. pipes |_. description |
 {background:#ddd}. | @.@ | @IdentityPipe()@ | return the current object |
