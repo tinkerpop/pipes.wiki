@@ -1,0 +1,10 @@
+A common pattern is the filtering of objects. This section discusses the basics of filtering and the @ComparisonFilterPipe@ interface and its implementations.
+
+# "Basic Filtering":#basic
+# "Comparison-Based Filtering":#comparison
+
+h2(#basic). Basic Filtering
+
+A filter-based pipe will consume objects and either emit them or not. If they are not emitted, then they are considered filtered by the pipe. A basic filtering pipe is defined below.
+
+h2(#comparison). Comparison-Based Filtering
