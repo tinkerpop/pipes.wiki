@@ -72,7 +72,9 @@ A @MergePipe@ will take as input, multiple pipes and merge their outputs into a 
 
 bc. public void setStarts(Iterator<Iterator<S>>)
 
-Given that a @MergePipe@ is merging many pipes and that a @Pipe@ extends @Iterator@, the starts of a @MergePipe@ is an iterator of iterators (i.e. pipes). This can be a bit confusing, but relatively straight forward in practice. The following example extends the @ThreeBinSortSplitPipe@ example from previous. Instead of @next()@ing each split, we will merge each split back into a single stream. However, before doing so, lets use @ProductPipe@ to append the respective splits number to the value at each split before merging. In short, @ProductPipe@ allows you to @Join.LEFT@ or @Join.RIGHT@ a value onto another value to create a @Pair@. The code together looks as follows.
+Given that a @MergePipe@ is merging many pipes and that a @Pipe@ extends @Iterator@, the starts of a @MergePipe@ is an iterator of iterators (i.e. pipes). This can be a bit confusing, but relatively straight forward in practice. The following example extends the @ThreeBinSortSplitPipe@ example from previous. Instead of @next()@ing each split, we will merge each split back into a single stream. However, before doing so, lets use @ProductPipe@ to append the respective splits number to the value at each split before merging. In short, @ProductPipe@ allows you to @Join.LEFT@ or @Join.RIGHT@ a value onto another value to create a @Pair@. The diagram below diagrams the pipeline that is represented in the code that follows.
+
+!http://github.com/tinkerpop/pipes/raw/master/doc/images/split-merge-example.png!
 
 bc. public static void main(String[] args) {
   List<Integer> numbers = Arrays.asList(1, 2, 3, 1, 1, 5, 9, 2, 0, 6, 8, 8);
