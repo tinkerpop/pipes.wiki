@@ -96,7 +96,7 @@ Pipeline<Vertex, String> pipeline = new Pipeline<Vertex, String>(pipe1, pipe2);
 
 A number predicate serves as an index into an array. For example, to get the 2nd object, do the following in Gremlin:
 
-bc. ./outE[2]/inV/@name
+bc. ./outE[1]/inV/@name
 
 In Pipes, this is the following @Pipeline@.
 
@@ -136,7 +136,7 @@ Pipeline<Graph,String> pipeline = new Pipeline<Graph,String>(pipe1, pipe2);
 
 Suppose an iteration from root vertex that is unknown until query time. This is done in Gremlin as such:
 
-bc. g:id('1')/outE/inV/@name
+bc. g:id-v('1')/outE/inV/@name
 
 In Pipes, this is the following @Pipeline@ with associated @setStarts()@ method, where @graph@ is equivalent to the graph variable @$_g@.
 
@@ -150,7 +150,7 @@ pipeline.setStarts(new SingleIterator<Vertex>(graph.getVertex("1"));
 
 Many times it is desirable to exclude particular elements (i.e. vertices or edges) from a traversal. For example, to locate the friends of the friends of a vertex, its usually the case that the 1st degree friends are not returned. This is accomplished in Gremlin as:
 
-bc. ./outE[@label='knows']/inV[g:assign('$x')]/outE[@label='knows']/inV[g:except($x)]/@name
+bc. ./outE[@label='knows']/inV[g:assign($x,.)]/outE[@label='knows']/inV[g:except($x)]/@name
 
 bc. Pipe<Vertex,Edge> pipe1 = new VertexEdgePipe(VertexEdgePipe.Step.OUT_EDGES);
 Pipe<Edge,Edge> pipe2 = new LabelFilterPipe("knows",ComparisonFilterPipe.Filter.NOT_EQUAL);
