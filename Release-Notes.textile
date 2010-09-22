@@ -18,4 +18,6 @@ bc. <dependency>
   <version>0.1</version>
 </dependency>
 
+Pipes 0.1 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/pipes/0.1/api/
+
 * Initial release as the core engine for Gremlin 0.5
