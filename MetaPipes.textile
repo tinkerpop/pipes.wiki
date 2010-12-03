@@ -25,7 +25,7 @@ bc. public E processNextStart() {
 
 h2(#pipeline). Pipelines
 
-!http://github.com/tinkerpop/pipes/raw/master/doc/images/pipeline-example.png!
+!https://github.com/tinkerpop/pipes/raw/master/doc/images/pipeline-example.png!
 
 A @Pipeline@ is a commonly used pipe. A @Pipeline<S,E>@ implements @Pipe<S,E>@ and as such, a @Pipeline@ is simply a @Pipe@. A @Pipeline@ takes an ordered list of pipes in its constructor. It connects these pipes, whereby the input of pipe @n@ is connected to the output of pipe @n-1@. Note that the output type of pipe @n-1@ must be the same type as the input to pipe @n@. This idea is elucidated in the diagram above.
 
@@ -33,7 +33,7 @@ The benefit of using a @Pipeline@ is that is greatly reduces the complexity of a
 
 h2(#andor). And/Or Pipes
 
-!http://github.com/tinkerpop/pipes/raw/master/doc/images/andfilterpipe-example.png!
+!https://github.com/tinkerpop/pipes/raw/master/doc/images/andfilterpipe-example.png!
 
 There are two logical @FilterPipe@ pipes called @AndFilterPipe<S>@ and @OrFilterPipe<S>@. These pipes take an object of type @S@ and emit an object of type @S@. However, they only emit the @S@ object if the collection of @Pipe<S,Boolean>@ pipes that they wrap return @true@. For @AndFilterPipe@ to emit its incoming @S@ object, all of its wrapped pipes must return @true@ that @S@ object. For the @OrFilterPipe@, only one of its wrapped pipes must return @true@.
 
