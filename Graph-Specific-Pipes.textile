@@ -1,4 +1,4 @@
-!http://github.com/tinkerpop/pipes/raw/master/doc/images/plumber-2.png!
+!https://github.com/tinkerpop/pipes/raw/master/doc/images/plumber-2.png!
 
 Pipes comes with a collection of pipes that can be used to traverse a "Blueprints":http://blueprints.tinkerpop.com enabled "property graph":http://wiki.github.com/tinkerpop/blueprints/property-graph-model. This section describes each property graph specific pipe. By creating a @Pipeline@ of such pipes (along with other Pipes in the Pipes distribution), its possible to create abstract paths (i.e. path expressions/definitions). Thus, the primitives below are usually used to create higher-order, reusable descriptions of a traversal over a graph.
 
