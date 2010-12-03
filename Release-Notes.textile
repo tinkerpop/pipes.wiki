@@ -6,7 +6,7 @@ bc. <repository>
   <url>http://tinkerpop.com/maven2</url>
 </repository>
 
-!http://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-clogged-pipe.png!
+!https://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-clogged-pipe.png!
 
 h3. Version 0.2 (Clogged -- NOT OFFICIALLY RELEASED YET)
 
@@ -18,7 +18,7 @@ bc. <dependency>
 
 ==<hr/>==
 
-!http://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-leaky-pipe.png!
+!https://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-leaky-pipe.png!
 
 h3. Version 0.1.1 (Leaky -- October 28, 2010)
 
