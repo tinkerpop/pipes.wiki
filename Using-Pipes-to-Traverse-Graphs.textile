@@ -6,7 +6,7 @@ Pipes can be used to process "property graphs":http://wiki.github.com/tinkerpop/
 
 This subsection presents a collection of graph traversals that yield equivalent results, but each have different syntax conventions. All examples determine the co-developers of a particular vertex. For review, the co-developers of person @A@ are those people that have @created@ the same software as person @A@, but are themselves not person @A@ (as a person can not be a co-developer of his or herself). This idea is diagrammed below.
 
-!http://github.com/tinkerpop/gremlin/raw/master/doc/images/grammar-example-1.jpg!
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/grammar-example-1.jpg!
 
 h2(#gremlin). Co-Developers in Gremlin
 
