@@ -40,4 +40,12 @@ for(Vertex friend : pipeline) {
 
 ==<hr/>==
 
+```xml
+<repository>
+   <id>tinkerpop-repository</id>
+   <name>TinkerPop Maven2 Repository</name>
+   <url>http://tinkerpop.com/maven2</url>
+</repository>
+```
+
 fn1. Pipes documentation is up to date with the current Pipes "codebase":http://github.com/tinkerpop/pipes/tree/master, not with the latest Pipes "release":http://github.com/tinkerpop/pipes/downloads.
