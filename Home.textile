@@ -38,6 +38,7 @@ for(Vertex friend : pipeline) {
 **** [[Mapping Gremlin to Pipes]]
 ** Transformation Paths
 # Conclusion
+** [[Acknowledgments]]
 ** [[Release Notes]]
 
 ==<hr/>==
