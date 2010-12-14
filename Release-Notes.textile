@@ -8,6 +8,8 @@ All releases can be accessed through the TinkerPop Maven2 repository identified 
 </repository>
 ```
 
+==<hr/>==
+
 !https://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-clogged-pipe.png!
 
 h3. Version 0.2 (Clogged -- December 14, 2010)
