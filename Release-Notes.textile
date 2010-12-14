@@ -20,6 +20,8 @@ h3. Version 0.2 (Clogged -- December 14, 2010)
 </dependency>
 ```
 
+Pipes 0.2 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/pipes/0.2/api/
+
 * Added path functionality to get the path pipe traversed
 ** Added @PathSequence@ path utility
 ** Added @PathPipe@ to support using paths in a computation
