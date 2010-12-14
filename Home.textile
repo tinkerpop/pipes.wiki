@@ -32,9 +32,11 @@ for(Vertex friend : pipeline) {
 ** [[Splitting and Merging Pipes]]
 ** Feedback
 ** [[MetaPipes]]
-# [[Using Pipes to Traverse Graphs]]
-** [[Graph Specific Pipes]]
-** [[Mapping Gremlin to Pipes]]
+# Advanced Concepts
+** [[Using Pipes to Traverse Graphs]]
+**** [[Graph Specific Pipes]]
+**** [[Mapping Gremlin to Pipes]]
+** Transformation Paths
 # Conclusion
 ** [[Release Notes]]
 
