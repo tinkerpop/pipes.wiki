@@ -1,4 +1,4 @@
-!http://github.com/tinkerpop/pipes/raw/master/doc/images/duck-plumber.jpg!
+!https://github.com/tinkerpop/pipes/raw/master/doc/images/duck-plumber.jpg!
 
 A common Pipes pattern is the filtering of objects. This section discusses the basics of filtering and then explains the @ComparisonFilterPipe@ interface and its implementations.
 
