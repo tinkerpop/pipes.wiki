@@ -7,14 +7,17 @@ h2(#split). Splitting a Pipeline
 
 A @SplitPipe<S>@ takes objects of type @S@ and emits objects of type @S@. The important aspect of a @SplitPipe@ are the methods
 
-bc. Pipe<S,S> getSplit(int splitNumber)
+```java
+Pipe<S,S> getSplit(int splitNumber)
 void routeNext()
+```
 
 With respect to @getSplit()@, there is one input to a @SplitPipe@, but many outputs. Each output is called a split and has a unique integer number. Connecting each split output to the input of another @Pipe@ yields a branching pipeline. With respect to @routeNext()@, when a particular split is pulled from (@next()@'d), it continues to call @routeNext()@ until an object is available for it to emit (or until no such element exists and an exception is thrown). This method is used internally to a @SplitPipe@ implementation to determine how incoming objects are partitioned into the outgoing splits.
 
 The following example is a @SplitPipe@ that takes integers between 0 and 9 and bins/buckets them into 3 ranges. Namely: [0-3], [4-6], and [7-9]. Each range bin is a split.
 
-bc. public class ThreeBinSortSplitPipe extends AbstractSplitPipe<Integer> {
+```java
+public class ThreeBinSortSplitPipe extends AbstractSplitPipe<Integer> {
   public ThreeBinSortSplit() {
     super(3);
   }
@@ -31,10 +34,12 @@ bc. public class ThreeBinSortSplitPipe extends AbstractSplitPipe<Integer> {
     }
   }
 }
+```
 
 The @routeNext()@ method of @ThreeBinSortSplitPipe@ routes its inputs to one of its three outputs. The following @main@ method demonstrates the behavior of each split.
 
-bc. public static void main(String[] args) {
+```java
+public static void main(String[] args) {
   List<Integer> numbers = Arrays.asList(1, 2, 3, 1, 1, 5, 9, 2, 0, 6, 8, 8);
   SplitPipe<Integer> pipe = new ThreeBinSortSplitPipe();
   pipe.setStarts(numbers);
@@ -48,10 +53,11 @@ bc. public static void main(String[] args) {
     System.out.println("split-2: " + number);
   }
 }
+```
 
 The figure below diagrams the pipe construction.
 
-!http://github.com/tinkerpop/pipes/raw/master/doc/images/split-example.png!
+!https://github.com/tinkerpop/pipes/raw/master/doc/images/split-example.png!
 
 The @System.out@ after running @main@ looks as follows.
 
@@ -78,9 +84,10 @@ bc. public void setStarts(Iterator<Iterator<S>>)
 
 Given that a @MergePipe@ is merging many pipes and that a @Pipe@ extends @Iterator@, the start of a @MergePipe@ is an iterator of iterators (i.e. pipes). This can be a bit confusing, but relatively straight forward in practice. The following example extends the @ThreeBinSortSplitPipe@ example from the previous section on @SplitPipe@s. Instead of @next()@ing each split, we will merge each split back into a single stream. However, before doing so, lets use @ProductPipe@ to append the respective split's number to the integer value at each split before merging. In short, @ProductPipe@ allows you to @Join.LEFT@ or @Join.RIGHT@ a value onto another value to create a @ProductPipe.Pair@. The figure below diagrams the pipeline that is represented in the code that follows.
 
-!http://github.com/tinkerpop/pipes/raw/master/doc/images/split-merge-example.png!
+!https://github.com/tinkerpop/pipes/raw/master/doc/images/split-merge-example.png!
 
-bc. public static void main(String[] args) {
+```java
+public static void main(String[] args) {
   List<Integer> numbers = Arrays.asList(1, 2, 3, 1, 1, 5, 9, 2, 0, 6, 8, 8);
   SplitPipe<Integer> splitPipe = new ThreeBinSortSplitPipe();
   Pipe<Integer, ProductPipe.Pair> pipe0 = new ProductPipe<Integer, Integer>(0, ProductPipe.Join.LEFT);
@@ -96,6 +103,7 @@ bc. public static void main(String[] args) {
     System.out.println(mergePipe.next());
   }
 }
+```
 
 When this @main@ is evaluated, the @System.out@ has the following output.
 
