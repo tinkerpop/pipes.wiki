@@ -36,7 +36,6 @@ for(Vertex friend : pipeline) {
 # Advanced Concepts
 ** [[Using Pipes to Traverse Graphs]]
 **** [[Graph Specific Pipes]]
-**** [[Mapping Gremlin to Pipes]]
 ** [[Transformation Paths]]
 # Conclusion
 ** [[Acknowledgments]]
