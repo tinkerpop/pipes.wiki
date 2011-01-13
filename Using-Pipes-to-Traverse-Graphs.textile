@@ -52,10 +52,10 @@ In order to provide a balance between the syntactical convenience of Gremlin and
 
 bc. public static void coDevelopers(Vertex vertex) {
    Pipe pipe1 = new VertexEdgePipe(VertexEdgePipe.Step.OUT_EDGES);
-   Pipe pipe2 = new LabelFilterPipe("created", ComparisonFilterPipe.Filter.EQUALS);
+   Pipe pipe2 = new LabelFilterPipe("created", ComparisonFilterPipe.Filter.NOT_EQUAL);
    Pipe pipe3 = new EdgeVertexPipe(EdgeVertexPipe.Step.IN_VERTEX);
    Pipe pipe4 = new VertexEdgePipe(VertexEdgePipe.Step.IN_EDGES);
-   Pipe pipe5 = new LabelFilterPipe("created", ComparisonFilterPipe.Filter.EQUALS);
+   Pipe pipe5 = new LabelFilterPipe("created", ComparisonFilterPipe.Filter.NOT_EQUAL);
    Pipe pipe6 = new EdgeVertexPipe(EdgeVertexPipe.Step.OUT_VERTEX);
    Pipe pipe7 = new ObjectFilterPipe(vertex, true);
    Pipe<Vertex,Vertex> pipeline = new Pipeline<Vertex,Vertex>(pipe1, pipe2, pipe3, pipe4, pipe5, pipe6, pipe7);
