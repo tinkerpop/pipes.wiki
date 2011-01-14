@@ -34,7 +34,6 @@ for(Vertex friend : pipeline) {
 ** [[MetaPipes]]
 # Advanced Concepts
 ** [[Using Pipes to Traverse Graphs]]
-**** [[Graph Specific Pipes]]
 ** [[Transformation Paths]]
 # Conclusion
 ** [[Acknowledgments]]
