@@ -1,3 +1,5 @@
+!https://github.com/tinkerpop/pipes/raw/master/doc/images/plumber-2.png!
+
 Pipes supports the notion of transformation paths. That is, its possible to know how an object at the end a Pipe was transformed through all the stages of the Pipe.
 
 ```java
