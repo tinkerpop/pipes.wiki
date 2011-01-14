@@ -27,7 +27,7 @@ public static void coDevelopers(Vertex vertex) {
       }            
    }
 }
-```  
+```
 
 h2(#pipes). Co-Developers in Pipes
 
@@ -48,6 +48,6 @@ public static void coDevelopers(Vertex vertex) {
       System.out.println(pipeline.next());
    }
 }
-``` 
+```
 
 The main syntactic benefit of Pipes is that the developer is not required to create a complicated collection of @for@-loops. Pipes provides a mechanism to chain together processing units. These pipe units can be composed to form a @Pipeline@. These pipelines are fed an @Iterable@ (or @Iterator@) of @S@-type start object(s) and through the standard @next()@-based iteration model, return @E@-type objects.
