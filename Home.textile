@@ -29,11 +29,11 @@ for(Vertex friend : pipeline) {
 
 # [[Introduction]]
 ** [[Basic Pipes]]
+** [[Creating a Pipe]]
 ** [[Filtering Pipes]]
 ** Looping
 ** [[MetaPipes]]
 # Advanced Concepts
-** [[Creating a Pipe]]
 ** [[Using Pipes to Traverse Graphs]]
 ** [[Transformation Paths]]
 # Conclusion
