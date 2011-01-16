@@ -33,6 +33,7 @@ for(Vertex friend : pipeline) {
 ** Looping
 ** [[MetaPipes]]
 # Advanced Concepts
+** [[Creating a Pipe]]
 ** [[Using Pipes to Traverse Graphs]]
 ** [[Transformation Paths]]
 # Conclusion
