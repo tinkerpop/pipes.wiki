@@ -22,7 +22,7 @@ h3. Version 0.3 (Mario -- January 22, 2011)
 </dependency>
 ```
 
-* Added a general @toString()@ model to articular pipe construction
+* Added a general @toString()@ model to articulate pipe construction
 * Redesigned path-model to where @enablePaths()@ no longer required
 ** Added @HistoryIterator@ to replace the @enablePath()@ model
 * Renamed @CountCombine@ to @GroupCount@
