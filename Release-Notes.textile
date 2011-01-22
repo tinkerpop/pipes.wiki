@@ -22,6 +22,8 @@ h3. Version 0.3 (Mario -- January 22, 2011)
 </dependency>
 ```
 
+Pipes 0.3 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/pipes/0.3/api/
+
 * Added a general @toString()@ model to articulate pipe construction
 * Redesigned path-model to where @enablePaths()@ no longer required
 ** Added @HistoryIterator@ to replace the @enablePath()@ model
