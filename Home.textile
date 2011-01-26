@@ -27,18 +27,18 @@ for(Vertex friend : pipeline) {
 
 ==<hr/>==
 
-# [[Introduction]]
-** [[Basic Pipes]]
-** [[Creating a Pipe]]
-** [[Filtering Pipes]]
-** Looping
-** [[MetaPipes]]
-# Advanced Concepts
-** [[Using Pipes to Traverse Graphs]]
-** [[Transformation Paths]]
-# Conclusion
-** [[Acknowledgments]]
-** [[Release Notes]]
+* [[Introduction]]
+  ** [[Basic Pipes]]
+  ** [[Creating a Pipe]]
+  ** [[Filtering Pipes]]
+  ** Looping
+  ** [[MetaPipes]]
+* Advanced Concepts
+  ** [[Using Pipes to Traverse Graphs]]
+  ** [[Transformation Paths]]
+* Conclusion
+  ** [[Acknowledgments]]
+  ** [[Release Notes]]
 
 ==<hr/>==
 
