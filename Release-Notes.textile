@@ -12,6 +12,18 @@ All releases can be accessed through the TinkerPop Maven2 repository identified 
 
 !https://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-mario-pipe.png!
 
+h3. Version 0.3.1 (Mario -- NOT OFFICIALLY RELEASED YET)
+
+```xml
+<dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>pipes</artifactId>
+  <version>0.4-SNAPSHOT</version>
+</dependency>
+```
+
+* Added @VertexEdgeLabelFilterPipe@ to reflect Blueprints @Vertex@ API update
+
 h3. Version 0.3 (Mario -- January 22, 2011)
 
 ```xml
