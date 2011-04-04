@@ -8,6 +8,22 @@ All releases can be accessed through the TinkerPop Maven2 repository identified 
 </repository>
 ```
 
+https://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-spigot-pipe.png!
+
+h3. Version 0.4 (Spigot -- April 4, 2011)
+
+```xml
+<dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>pipes</artifactId>
+  <version>0.4</version>
+</dependency>
+```
+
+* Added @StartPipe@ to aid in creating an @Object@-to-@Pipe@ converter
+* Removed @VertexEdge@ and @EdgeVertex@ pipes for more low-level/faster pipes.
+* Supports new Blueprints packaging scheme.
+
 ==<hr/>==
 
 !https://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-mario-pipe.png!
