@@ -8,7 +8,7 @@ All releases can be accessed through the TinkerPop Maven2 repository identified 
 </repository>
 ```
 
-https://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-spigot-pipe.png!
+!https://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-spigot-pipe.png!
 
 h3. Version 0.4 (Spigot -- April 4, 2011)
 
