@@ -20,6 +20,8 @@ h3. Version 0.4 (Spigot -- April 4, 2011)
 </dependency>
 ```
 
+Pipes 0.4 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/pipes/0.4/api/
+
 * Added @StartPipe@ to aid in creating an @Object@-to-@Pipe@ converter
 * Removed @VertexEdge@ and @EdgeVertex@ pipes for more low-level/faster pipes.
 * Supports new Blueprints packaging scheme.
