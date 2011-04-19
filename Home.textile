@@ -22,13 +22,13 @@ For non-Maven users, *download the requisite jar*:
 * "http://tinkerpop.com/maven2/com/tinkerpop/pipes/0.4/pipes-0.4.jar":http://tinkerpop.com/maven2/com/tinkerpop/pipes/0.4/pipes-0.4.jar
 
 ```java
-Pipe<Vertex,Edge> pipe1 = new OutEdgePipe()
-Pipe<Edge,Edge> pipe2 = new LabelFilterPipe("knows", Filter.NOT_EQUAL);
-Pipe<Edge,Vertex> pipe3 = new InVertexPipe()
+Pipe<Vertex,Edge> pipe1 = new OutEdgesPipe("knows")
+Pipe<Edge,Vertex> pipe2 = new InVertexPipe();
+Pipe<Vertex,String> pipe3 = new PropertyPipe("name");
 Pipe<Vertex,Vertex> pipeline = new Pipeline<Vertex,Vertex>(pipe1, pipe2, pipe3);
 pipeline.setStarts(new SingleIterator<Vertex>(graph.getVertex(1));
-for(Vertex friend : pipeline) {
-  System.out.println(friend);
+for(String friendName : pipeline) {
+  System.out.println(friendName);
 }
 ```
 
