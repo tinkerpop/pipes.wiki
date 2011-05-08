@@ -22,8 +22,8 @@ h3. Version 0.5 (Drain -- May 8, 2011)
 </dependency>
 ```
 
-* Added @OutPipe@, @InPipe@, and @BothPipe@ toa allow for vertex-vertex hoping
-* Removed @VertexEdgeLabelFilterPipe@ as its not covered by more efficient pipes
+* Added @OutPipe@, @InPipe@, and @BothPipe@ to allow for vertex-vertex hoping
+* Removed @VertexEdgeLabelFilterPipe@ as it is now covered by more efficient pipes
 * Added the @MetaPipe@ interface to allow pipes to acknowledge pipe wrapping
 * Added @CopySplitPipe@, @ExhaustMergePipe@, and @FairMergePipe@
 * Optimized @PropertyPipe@ and @UniquePathFilterPipe@
