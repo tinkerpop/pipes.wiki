@@ -38,7 +38,6 @@ for(String friendName : pipeline) {
   ** [[Basic Pipes]]
   ** [[Creating a Pipe]]
   ** [[Filtering Pipes]]
-  ** Looping
   ** [[MetaPipes]]
 * Advanced Concepts
   ** [[Using Pipes to Traverse Graphs]]
