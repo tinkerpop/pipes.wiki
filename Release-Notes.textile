@@ -29,6 +29,7 @@ Pipes 0.5 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/pipes/0.5/api/
 * Added the @MetaPipe@ interface to allow pipes to acknowledge pipe wrapping
 * Added @CopySplitPipe@, @ExhaustMergePipe@, and @FairMergePipe@
 * Optimized @PropertyPipe@ and @UniquePathFilterPipe@
+* Added support for @Pipe.reset()@ and thus, pipe reuse.
 
 ==<hr/>==
 
