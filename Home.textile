@@ -41,10 +41,10 @@ for(String friendName : pipeline) {
     *** [[Transform Pipes]]
     *** [[Filter Pipes]]
     *** [[SideEffect Pipes]]
-    *** [[Branch Pipes]]
-  ** [[MetaPipes]]
+    *** Branch Pipes
 * Advanced Concepts
   ** [[Creating a Pipe]]
+  ** [[MetaPipes]]
   ** [[Transformation Paths]]
   ** [[Using Pipes to Traverse Graphs]]
 * Conclusion
