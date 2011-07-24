@@ -7,7 +7,7 @@ h2. Generic Filter Pipe
 The generic filter pipe is @FilterClosurePipe@. A @FilterClosurePipe@ takes a @PipeClosure@ (see [[Pipe Types]]) that computes on @S@ and either emits it or not. An example @PipeClosure@ is provided below:
 
 ```java
-public class CharCountPipeClosure extends AbstractPipeClosure<Integer,Pipe> {
+public class CharCountPipeClosure extends AbstractPipeClosure<Boolean,Pipe> {
   
   private final int number;
   
@@ -15,7 +15,7 @@ public class CharCountPipeClosure extends AbstractPipeClosure<Integer,Pipe> {
     this.number = number;
   }
 
-  public Integer compute(Object... objects) {
+  public Boolean compute(Object... objects) {
      return ((String)objects[0]).length() == this.number;
   }
 }
