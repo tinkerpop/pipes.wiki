@@ -37,7 +37,7 @@ for(String friendName : pipeline) {
 
 * [[Introduction]]
   ** [[Basic Pipes]]
-  ** Pipe Types
+  ** [[Pipe Types]]
     *** [[Transform Pipes]]
     *** [[Filter Pipes]]
     *** [[SideEffect Pipes]]
