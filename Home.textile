@@ -37,12 +37,16 @@ for(String friendName : pipeline) {
 
 * [[Introduction]]
   ** [[Basic Pipes]]
-  ** [[Creating a Pipe]]
-  ** [[Filtering Pipes]]
+  ** Pipe Types
+    *** [[Transform Pipes]]
+    *** [[Filter Pipes]]
+    *** [[SideEffect Pipes]]
+    *** [[Branch Pipes]]
   ** [[MetaPipes]]
 * Advanced Concepts
-  ** [[Using Pipes to Traverse Graphs]]
+  ** [[Creating a Pipe]]
   ** [[Transformation Paths]]
+  ** [[Using Pipes to Traverse Graphs]]
 * Conclusion
   ** [[Acknowledgments]]
   ** [[Release Notes]]
