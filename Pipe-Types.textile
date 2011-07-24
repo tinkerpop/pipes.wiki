@@ -19,4 +19,4 @@ public T compute(Object... parameters);
 public void setPipe(P hostPipe);
 ```
 
-A pipe that takes a @PipeClosure@ will use the provided @compute()@ method at a particular point according to the semantics of the pipe. Thus, the JavaDoc of such pipes will articulate the meaning/use of the provided @PipeClosure@.
+A pipe that takes a @PipeClosure@ will use the provided @compute()@ method at a particular point according to the semantics of the pipe. Thus, the JavaDoc of such pipes will articulate the meaning/use of the provided @PipeClosure@. By providing a @P@ @hostPipe@, the @PipeClosure@ can have access to methods provided by the @hostPipe@ that may be useful during the computation. Finally, note that @AbstractPipeClosure@ provides a basic implementation of @setPipe()@ that covers most use cases.
