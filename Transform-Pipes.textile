@@ -1,0 +1,7 @@
+!https://github.com/tinkerpop/pipes/raw/master/doc/images/duck-plumber.jpg!
+
+Transform pipes are used to take an object of type @S@ and emit an object of type @E@. 
+
+h2. Generic Transform Pipe
+
+The generic transform pipe is @TransformClosurePipe@. A @TransformClosurePipe@ takes a @PipeClosure@ (a computational "closure":http://en.wikipedia.org/wiki/Closure_(computer_science)) that computes on @S@ and emits the @E@ that the computation returned.
