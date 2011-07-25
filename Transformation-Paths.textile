@@ -1,6 +1,6 @@
 [[https://github.com/tinkerpop/pipes/raw/master/doc/images/plumber-2.png]]
 
-Pipes supports the notion of transformation paths. That is, its possible to know how an object at the end a Pipe was transformed through all the stages of the Pipe.
+Pipes supports the notion of transformational paths (see @Pipe.getPath()@). It is possible to know how an object at the end a Pipe was transformed through all the stages of the Pipe.
 
 ```java
 Pipe<Object, Object> pipeline = new Pipeline<Object,Object>(...);
@@ -9,4 +9,25 @@ while(pipeline.hasNext()) {
   Object object = pipeline.next();
   List<Object> path = pipeline.getPath();
 }
+```
+
+h2. Path Example
+
+For example, assume a @Pipeline@ with the following self-describing pipes: @NumCharsPipe@, @NumToWordPipe@, @NumCharsPipe@.
+
+```java
+Pipeline<String,Integer> pipeline = new Pipeline(new NumCharsPipe(), new NumToWordPipe(), new NumCharsPipe());
+pipeline.setStarts(Arrays.asList("lady","in","red"));
+while(pipeline.hasNext()) {
+  pipeline.next();
+  System.out.println(pipeline.getPath());
+}
+```
+
+The @System.out@ yields:
+
+```text
+[lady, 4, four, 4]
+[in, 2, two, 3]
+[red, 3, three, 5]
 ```
