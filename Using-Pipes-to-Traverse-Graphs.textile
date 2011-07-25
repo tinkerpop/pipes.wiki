@@ -37,7 +37,7 @@ In order to provide a balance between the syntactical convenience of Gremlin and
 public static void coDevelopers(Vertex vertex) {
    Pipe pipe1 = new OutPipe("created");
    Pipe pipe2 = new InPipe("created");
-   Pipe pipe3 = new ObjectFilterPipe(vertex, true);
+   Pipe pipe3 = new ObjectFilterPipe(vertex, Filter.EQUAL);
    Pipe<Vertex,Vertex> pipeline = new Pipeline<Vertex,Vertex>(pipe1, pipe2, pipe3);
    pipeline.setStarts(Arrays.asList(vertex));
    while(pipeline.hasNext()) {
