@@ -37,7 +37,7 @@ for(String friendName : pipeline) {
 
 ==<hr/>==
 
-* [[Introduction]]
+* Basic Concepts
   ** [[Basic Pipes]]
   ** [[Pipe Types]]
     *** [[Transform Pipes]]
