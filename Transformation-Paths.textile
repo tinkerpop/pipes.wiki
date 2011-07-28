@@ -31,3 +31,5 @@ The @System.out@ yields:
 [in, 2, two, 3]
 [red, 3, three, 5]
 ```
+
+*NOTE*: See @PathPipe@ for a pipe that takes in an object and emits the path thus far.
