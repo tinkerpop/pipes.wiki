@@ -26,11 +26,11 @@ For non-Maven users, *download the requisite jar*:
 * "http://tinkerpop.com/maven2/com/tinkerpop/pipes/0.6/pipes-0.6.jar":http://tinkerpop.com/maven2/com/tinkerpop/pipes/0.6/pipes-0.6.jar
 
 ```java
-Graph graph = TinkerGraphFactory.createTinkerGraph();
+TinkerGraph graph = TinkerGraphFactory.createTinkerGraph();
 Pipe<Vertex,Vertex> pipe1 = new OutPipe("knows");
 Pipe<Vertex,String> pipe2 = new PropertyPipe("name");
-Pipe<Vertex,Vertex> pipeline = new Pipeline<Vertex,Vertex>(pipe1, pipe2);
-pipeline.setStarts(new SingleIterator<Vertex>(graph.getVertex(1));
+Pipe<Vertex,String> pipeline = new Pipeline<Vertex,String>(pipe1, pipe2);
+pipeline.setStarts(new SingleIterator<Vertex>(graph.getVertex(1)));
 for(String friendName : pipeline) {
   System.out.println(friendName);
 }
