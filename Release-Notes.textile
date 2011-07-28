@@ -7,6 +7,28 @@ All releases can be accessed through the TinkerPop Maven2 repository identified 
   <url>http://tinkerpop.com/maven2</url>
 </repository>
 ```
+==<hr/>==
+
+!https://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-pvc-pipe.png!
+
+h3. Version 0.7 (PVC -- NOT OFFICIALLY RELEASED YET)
+
+```xml
+<dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>pipes</artifactId>
+  <version>0.7-SNAPSHOT</version>
+</dependency>
+```
+
+* Added support for @Vertex.getOutEdges(String...)@ and @Vertex.getInEdges(String...)@
+* Updated @AggregatorPipe@ to be fully @SideEffectPipe@ compliant and to respect @getPath()@
+* Added @PipeClosure@ to support closure-based pipes
+* Migrated all the "Gremlin":http://gremlin.tinkerpop.com specific pipes to Pipes
+* Refactored package names to align with pipe semantics
+* Flipped the meaning of @Filter@, where @true@ means pass, and @false@ means filter
+* Added @AggregatorPipe@ @PipeClosure@ to process object prior to insertion into the aggregate collection
+* Added temporary fix for @AggregatorPipe@/@LoopPipe@ phenomena
 
 ==<hr/>==
 
