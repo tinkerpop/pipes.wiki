@@ -1,6 +1,6 @@
 !https://github.com/tinkerpop/pipes/raw/master/doc/images/duck-plumber.jpg!
 
-A common Pipes pattern is the filtering of objects. A filter-based pipe will consume objects and either emit them or not. If they are *not emitted*, then they are considered *filtered* by the pipe. A useful interface to implement that describes this behavior is @FilterPipe<S> extends Pipe<S,S>@.
+A common Pipes pattern is the filtering of objects. A filter-based pipe will consume objects and either emit them or not. If they are not emitted, then they are considered filtered by the pipe. A useful interface to implement that describes this behavior is @FilterPipe<S> extends Pipe<S,S>@.
 
 h2. Generic Filter Pipe
 
@@ -31,7 +31,7 @@ pipe.setStarts(Arrays.asList("tell", "me", "your", "name"));
 
 h2. Basic Filtering
 
-A basic filter is defined below. This pipe is called @RandomFilterPipe@ and it comes with the Pipes distribution. @RandomFilterPipe@ will only allow a consumed object to be emitted if a biased coin toss lands on "heads." At the extremes, if @bias@ is 0.0 then no incoming objects are emitted and if @bias@ is 1.0, then every incoming object is emitted.
+The @RandomFilterPipe@ comes with the Pipes distribution. @RandomFilterPipe@ will only allow a consumed object to be emitted if a biased coin toss lands on "heads." At the extremes, if @bias@ is 0.0 then no incoming objects are emitted and if @bias@ is 1.0, then every incoming object is emitted.
 
 ```java
 public class RandomFilterPipe<S> extends AbstractPipe<S, S> implements FilterPipe<S> {
@@ -52,11 +52,11 @@ public class RandomFilterPipe<S> extends AbstractPipe<S, S> implements FilterPip
 }
 ```
 
-The @processNextStart()@ method structure above is a common pattern in filter-based pipes. In short, a @while(this.starts.hasNext())@ is evaluated until an incoming start/object meets the criteria and is returned (i.e. emitted). If there are no more starts and the criteria is not met, then a @NoSuchElementException@ is thrown. Beware of using recursion to accomplish a similar behavior. As the amount of data grows that is streaming through a process graph, recursion-based methods can easily yield a @StackOverflowError@.
+The @processNextStart()@ method structure above is a common pattern in filter-based pipes. In short, a @while(this.starts.hasNext())@ is evaluated until an incoming start object meets the criteria and is returned (i.e. emitted). If there are no more starts and the criteria is not met, then a @NoSuchElementException@ is thrown. Beware of using recursion to accomplish a similar behavior. As the amount of data grows that is streaming through, recursion-based methods can easily yield a @StackOverflowError@.
 
 h2. Comparison-Based Filtering
 
-More complicated filters can be created than what was presented above. These filters usually check objects to determine whether to emit them or not. There is an interface called @ComparisonFilterPipe<S,T>@. Implementations of this interface consume objects of type @S@. If a check of that object passes (returns @true), then the @S@ object is emitted, else it is filtered. @ComparisonFilterPipe@ has the following signature:
+More complicated filters can be created than what was presented above. These filters usually check objects to determine whether to emit them or not. There is an interface called @ComparisonFilterPipe<S,T>@. Implementations of this interface consume objects of type @S@. If a check of that object passes (i.e. return @true@), then the @S@ object is emitted, else it is filtered. @ComparisonFilterPipe@ has the following signature:
 
 ```java
 public interface ComparisonFilterPipe<S, T> extends FilterPipe<S> {
