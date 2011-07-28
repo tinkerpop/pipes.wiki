@@ -1,18 +1,21 @@
 !https://github.com/tinkerpop/pipes/raw/master/doc/images/plumber-3.png!
 
 There are 4 types of pipes.
-  # @transform@: take an object of type @S@ and emit an object of type @E@.
-  # @filter@: take an object of type @S@ and either emit it or not.
-  # @sideEffect@: take an object of type @S@, perform some computation, emit the same object.
-  # @branch@: take an object and select any number of paths to send it down.
+  # *Transform*: take an object of type @S@ and emit an object of type @E@.
+    ** @Pipe<S,E>@
+  # *Filter*: take an object of type @S@ and either emit it or not.
+    ** @FilterPipe<S> extends Pipe<S,S>@
+  # *Side-Effect*: take an object of type @S@, perform some computation, emit the same object.
+    ** @SideEffectPipe<S,T> extends Pipe<S,S>@
+  # *Branch*: take an object and select any number of paths to send it down.
 
-The packaging of Pipes is set up such that there is a @transform@, @filter@, @sideeffect@, and @branch@ package. All pipes are instances of one of these 4 types. Moreover, each type has a special "closure"-version known as a @XXXClosurePipe@. For example: @TransformClosurePipe@, @FilterClosurePipe@, and @SideEffectClosurePipe@. These pipes are discussed in the respective sections of the documentation. However, a @PipeClosure@ is presented here.
+The packaging of Pipes is set up such that there is a @transform@, @filter@, @sideeffect@, and @branch@ package. All pipes are instances of one of these 4 types. Moreover, each type has a special "closure"-version known as a @XXXClosurePipe@. For example: @TransformClosurePipe@, @FilterClosurePipe@, and @SideEffectClosurePipe@. These pipes are discussed in their respective sections of the documentation. However, the general description of a @PipeClosure@ is presented here.
 
 h2. Pipe Closures
 
-A "closure":http://en.wikipedia.org/wiki/Closure_(computer_science) is a function that when put within a large function, is said to "close" the function. In essence, its a way to make the larger function dynamic as the closure provides the "meat" of the function.
+A "closure":http://en.wikipedia.org/wiki/Closure_(computer_science) is a function that when put within  a second function, is said to "close" the second function. In essence, its a way to make the second function dynamic as the closure provides its "meat."
 
-Pipes provides an interface called @PipeClosure<T,P extends Pipe>@ that has the following methods:
+Pipes has an interface called @PipeClosure<T,P extends Pipe>@ that has the following methods:
 
 ```java
 public T compute(Object... parameters);
