@@ -37,7 +37,7 @@ In order to provide a balance between the syntactical convenience of Gremlin and
 public static void coDevelopers(Vertex vertex) {
    Pipe pipe1 = new OutPipe("created");
    Pipe pipe2 = new InPipe("created");
-   Pipe pipe3 = new ObjectFilterPipe(vertex, Filter.EQUAL);
+   Pipe pipe3 = new ObjectFilterPipe(vertex, Filter.NOT_EQUAL);
    Pipe<Vertex,Vertex> pipeline = new Pipeline<Vertex,Vertex>(pipe1, pipe2, pipe3);
    pipeline.setStarts(Arrays.asList(vertex));
    while(pipeline.hasNext()) {
@@ -47,3 +47,8 @@ public static void coDevelopers(Vertex vertex) {
 ```
 
 The main syntactic benefit of Pipes is that the developer is not required to create a complicated collection of @for@-loops. Pipes provides a mechanism to chain together processing units. These pipe units can be composed to form a @Pipeline@. These pipelines are fed an @Iterable@ (or @Iterator@) of @S@-type start object(s) and through the standard @next()@-based iteration model, return @E@-type objects.
+
+h2. Gremlin
+
+"Gremlin":http://gremlin.tinkerpop.com is a graph traversal "DSL":http://en.wikipedia.org/wiki/Domain-specific_language that compiles down to Pipes.
+
