@@ -26,7 +26,8 @@ For non-Maven users, *download the requisite jar*:
 * "http://tinkerpop.com/maven2/com/tinkerpop/pipes/0.6/pipes-0.6.jar":http://tinkerpop.com/maven2/com/tinkerpop/pipes/0.6/pipes-0.6.jar
 
 ```java
-Pipe<Vertex,Edge> pipe1 = new OutPipe("knows");
+Graph graph = TinkerGraphFactory.createTinkerGraph();
+Pipe<Vertex,Vertex> pipe1 = new OutPipe("knows");
 Pipe<Vertex,String> pipe2 = new PropertyPipe("name");
 Pipe<Vertex,Vertex> pipeline = new Pipeline<Vertex,Vertex>(pipe1, pipe2);
 pipeline.setStarts(new SingleIterator<Vertex>(graph.getVertex(1));
