@@ -2,11 +2,7 @@
 
 A metapipe is a pipe that "wraps" another pipe. MetaPipes are useful in that they can make decisions based upon the behavior of the pipe(s) they wrap. There are numerous metapipes and this section will discuss a few of the more interesting cases.
 
-# "Basic Pattern":pattern
-# "Pipelines":pipeline
-# "And/Or Pipes":andor
-
-h2(#pattern). Basic Pattern
+h2. Basic Pattern
 
 In many situations, the basic pattern used when creating a metapipe is to have the constructor of the metapipe take @n@ number of pipes. Then for each incoming @S@ object to the metapipe, it pushes that @S@ object to its @n@ pipes and makes a emit decision based upon how the pipes behave. In many cases, you can think of a metapipe as an "overseer" of its internal pipes. This idea is presented in the typical code pattern found in metapipes.
 
@@ -25,7 +21,7 @@ public E processNextStart() {
 
 @SingleIterator<S>@ is a handy class that wraps an object for a single legal @next()@. This class is much more efficient than doing @Arrays.asList(s).iterator()@.
 
-h2(#pipeline). Pipelines
+h2. Pipelines
 
 !https://github.com/tinkerpop/pipes/raw/master/doc/images/pipeline-example.png!
 
@@ -33,7 +29,7 @@ A @Pipeline@ is a commonly used pipe. A @Pipeline<S,E>@ implements @Pipe<S,E>@ a
 
 The benefit of using a @Pipeline@ is that is greatly reduces the complexity of a process and allows for easy reuse. It is analogous, in many ways, to creating a function to wrap a body of code/instructions. As such, the function serves as a blackbox with input and output.
 
-h2(#andor). And/Or Pipes
+h2. And/Or Pipes
 
 !https://github.com/tinkerpop/pipes/raw/master/doc/images/andfilterpipe-example.png!
 
