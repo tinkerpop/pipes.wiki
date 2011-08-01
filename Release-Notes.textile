@@ -11,13 +11,13 @@ All releases can be accessed through the TinkerPop Maven2 repository identified 
 
 !https://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-pvc-pipe.png!
 
-h3. Version 0.7 (PVC -- NOT OFFICIALLY RELEASED YET)
+h3. Version 0.7 (PVC -- August 1, 2011)
 
 ```xml
 <dependency>
   <groupId>com.tinkerpop</groupId>
   <artifactId>pipes</artifactId>
-  <version>0.7-SNAPSHOT</version>
+  <version>0.7</version>
 </dependency>
 ```
 
@@ -29,6 +29,7 @@ h3. Version 0.7 (PVC -- NOT OFFICIALLY RELEASED YET)
 * Flipped the meaning of @Filter@, where @true@ means pass, and @false@ means filter
 * Added @AggregatorPipe@ @PipeClosure@ to process object prior to insertion into the aggregate collection
 * Added temporary fix for @AggregatorPipe@/@LoopPipe@ phenomena
+* @IfThenElsePipe@ now requires an @elseClosure@
 
 ==<hr/>==
 
