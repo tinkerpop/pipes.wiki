@@ -21,6 +21,8 @@ h3. Version 0.7 (PVC -- August 1, 2011)
 </dependency>
 ```
 
+Pipes 0.7 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/pipes/0.7/api/
+
 * Added support for @Vertex.getOutEdges(String...)@ and @Vertex.getInEdges(String...)@
 * Updated @AggregatorPipe@ to be fully @SideEffectPipe@ compliant and to respect @getPath()@
 * Added @PipeClosure@ to support closure-based pipes
