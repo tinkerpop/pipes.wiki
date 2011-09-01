@@ -2,7 +2,7 @@
 
 The @FluentPipeline@ class extends @Pipeline@. It is an extremely useful utility for constructing pipelines in a "fluent":http://en.wikipedia.org/wiki/Fluent_interface style. @FluentPipeline@ provides most of the functionality that is provided by "Gremlin":http://gremlin.tinkerpop.com, but in a pure Java syntax.
 
-h2. @FluentPipeline@ Methods
+h2. FluentPipeline Methods
 
 For every pipe distributed with Pipes, there is a respective @FluentPipeline@ method. Moreover, in many cases, there are multiple @FluentPipeline@ methods. In general, these methods have the following signature:
 
@@ -12,7 +12,7 @@ public FluentPipeline pipeName(Object pipeConstructionArgument)
 
 The method @pipeName()@ (only in this example) will update the current state of the @this@ @FluentPipeline@ by appending a new pipe (as reference by @pipeName()@) to @this@ @FluentPipeline@ and then return the @FluentPipeline@. Given that each method of @FluentPipeline@ returns a @FluentPipeline@, it is possible to chain method calls together and thus, construct a pipeline.
 
-h2. @FluentPipeline@ Construction
+h2. FluentPipeline Construction
 
 The example below demonstrates how to use @FluentPipeline@'s chaining/combinator approach.
 
@@ -33,7 +33,7 @@ pipe.count() // the number of objects in the pipe
 ...
 ```
 
-h2. Using @PipeClosures@ with @FluentPipeline@
+h2. Using PipeClosures with FluentPipeline
 
 Many of the pipes in Pipes make use of @PipeClosure@. Unfortunately, the way in which "anonymous functions":http://en.wikipedia.org/wiki/Anonymous_function are expressed in Java is through "inner-classes":http://en.wikipedia.org/wiki/Inner_class which can be quite verbose. An example below is presented that uses the @FilterClosurePipe@ to find all the vertices that vertex 1 knows whose name starts with 'j'.
 
