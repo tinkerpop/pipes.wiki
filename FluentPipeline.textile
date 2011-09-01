@@ -19,7 +19,7 @@ The example below demonstrates how to use @FluentPipeline@'s chaining/combinator
 ```java
 g = ... // a reference to a Blueprints graph
 FluentPipeline pipe = new FluentPipeline();
-pipe.start(g.getVertex(1)).out('knows').property('name');
+pipe.start(g.getVertex(1)).out("knows").property("name");
 ```
 
 At the end of line 3, @pipe@ is @FluentPipeline@ that will determine the name of the vertice's that vertex 1 know. Beyond, being able to construct pipelines, there are various utility methods that accomodate the fluent style. For example, give the @pipe@ constructed in the previous example:
