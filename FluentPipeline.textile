@@ -1,16 +1,16 @@
 !https://github.com/tinkerpop/pipes/raw/master/doc/images/duck-plumber.jpg!
 
-The @FluentPipeline@ class extends @Pipeline@. It is an extremely useful utility for constructing pipelines in a "fluent":http://en.wikipedia.org/wiki/Fluent_interface style. @FluentPipeline@ provides most of the functionality that is provided by "Gremlin":http://gremlin.tinkerpop.com, but in a pure Java syntax.
+The @FluentPipeline@ class extends @Pipeline@. It is a utility for constructing pipelines in a "fluent":http://en.wikipedia.org/wiki/Fluent_interface style. @FluentPipeline@ provides most of the functionality that is provided by "Gremlin":http://gremlin.tinkerpop.com, but in a pure Java syntax and environment.
 
 h2. FluentPipeline Methods
 
-For every pipe distributed with Pipes, there is a respective @FluentPipeline@ method. Moreover, in many cases, there are multiple @FluentPipeline@ methods. In general, these methods have the following signature:
+For every pipe distributed with Pipes, there is a respective @FluentPipeline@ method. Moreover, in many cases, there are multiple @FluentPipeline@ methods (e.g. verbose/concise, "overloaded methods":http://en.wikipedia.org/wiki/Function_overloading). In general, these methods have the following signature, where the @pipeName@ method doesn't really exist.
 
 ```java
 public FluentPipeline pipeName(Object pipeConstructionArgument)
 ```
 
-The method @pipeName()@ (only in this example) will update the current state of the @this@ @FluentPipeline@ by appending a new pipe (as reference by @pipeName()@) to @this@ @FluentPipeline@ and then return the @FluentPipeline@. Given that each method of @FluentPipeline@ returns a @FluentPipeline@, it is possible to chain method calls together and thus, construct a pipeline.
+The method @pipeName()@ will update the current state of the @this@ @FluentPipeline@ by appending a new pipe (as reference by @pipeName()@) to @this@ @FluentPipeline@ and then return the @FluentPipeline@. Given that each method of @FluentPipeline@ returns a @FluentPipeline@, it is possible to chain method calls together to construct a pipeline in a single line of code.
 
 h2. FluentPipeline Construction
 
@@ -22,11 +22,11 @@ FluentPipeline pipe = new FluentPipeline();
 pipe.start(g.getVertex(1)).out("knows").property("name");
 ```
 
-At the end of line 3, @pipe@ is @FluentPipeline@ that will determine the name of the vertice's that vertex 1 know. Beyond, being able to construct pipelines, there are various utility methods that accomodate the fluent style. For example, give the @pipe@ constructed in the previous example:
+At the end of line 3, @pipe@ is a @FluentPipeline@ that will determine the name of the vertice's that vertex 1 knows. Beyond being able to construct pipelines fluently, there are various utility methods provided with @FluentPipeline@. For example, give the @pipe@ constructed in the previous example:
 
 ```java
 pipe.next() // the next String name in the pipe
-pipe.next(5) // the next 5 String names in the pipe
+pipe.next(5) // the next 5 String names in the pipe as a List
 pipe.iterate() // while(true) { pipe.next() } (useful when only side-effects are desired)
 pipe.toList() // fill a list of all the elements in the pipe
 pipe.count() // the number of objects in the pipe
@@ -53,6 +53,12 @@ new FluentPipeline(g.getVertex(1)).out("knows").property("name").filter(new Abst
     return ((String) objects[0]).startsWith("j");
   }
 }).back(2).out("created");
+```
+
+Note that this verbosity is contained by Pipes-based languages like Gremlin (based on Groovy):
+
+```groovy
+g.v(1).out('knows').name.filter{it.startsWith('j')}.back(2).out('created')
 ```
 
 h2. Conclusion
