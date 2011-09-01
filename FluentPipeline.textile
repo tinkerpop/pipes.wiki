@@ -38,7 +38,7 @@ h2. Using PipeClosures with FluentPipeline
 Many of the pipes in Pipes make use of @PipeClosure@. Unfortunately, the way in which "anonymous functions":http://en.wikipedia.org/wiki/Anonymous_function are expressed in Java is through "inner-classes":http://en.wikipedia.org/wiki/Inner_class which can be quite verbose. An example below is presented that uses the @FilterClosurePipe@ to find all the vertices that vertex 1 knows whose name starts with 'j'.
 
 ```java
-pipeline.start(g.getVertex(1)).out("knows").property("name").filter(new AbstractPipeClosure<Boolean, Pipe>() {
+new FluentPipeline().start(g.getVertex(1)).out("knows").property("name").filter(new AbstractPipeClosure<Boolean, Pipe>() {
   public Boolean compute(Object... objects) {
     return ((String) objects[0]).startsWith("j");
   }
@@ -48,7 +48,7 @@ pipeline.start(g.getVertex(1)).out("knows").property("name").filter(new Abstract
 In short, an @AbstractPipeClosure@ is constructed on the fly with the abstract @compute()@ method defined inline. Of course, the last statement simply returns the @FluentPipeline@ and thus, more pipes can be appended as demonstrated below which determines what was created by vertex 1's friends whose names start with 'j'.
 
 ```java
-pipeline.start(g.getVertex(1)).out("knows").property("name").filter(new AbstractPipeClosure<Boolean, Pipe>() {
+new FluentPipeline().start(g.getVertex(1)).out("knows").property("name").filter(new AbstractPipeClosure<Boolean, Pipe>() {
   public Boolean compute(Object... objects) {
     return ((String) objects[0]).startsWith("j");
   }
