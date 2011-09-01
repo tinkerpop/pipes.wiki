@@ -4,7 +4,7 @@ The @FluentPipeline@ class extends @Pipeline@. It is a utility for constructing 
 
 h2. FluentPipeline Methods
 
-For every pipe distributed with Pipes, there is a respective @FluentPipeline@ method. Moreover, in many cases, there are multiple @FluentPipeline@ methods (e.g. verbose/concise, "overloaded methods":http://en.wikipedia.org/wiki/Function_overloading). In general, these methods have the following signature, where the @pipeName@ method doesn't really exist.
+For every pipe distributed with Pipes, there is a respective @FluentPipeline@ method. Moreover, in many cases, there are multiple @FluentPipeline@ methods (e.g. verbose/concise, "overloaded methods":http://en.wikipedia.org/wiki/Function_overloading). In general, these methods have the following signature, where the @pipeName@ method doesn't really exist and is only used here for demonstration purposes.
 
 ```java
 public FluentPipeline pipeName(Object pipeConstructionArgument)
@@ -22,7 +22,7 @@ FluentPipeline pipe = new FluentPipeline();
 pipe.start(g.getVertex(1)).out("knows").property("name");
 ```
 
-At the end of line 3, @pipe@ is a @FluentPipeline@ that will determine the name of the vertice's that vertex 1 knows. Beyond being able to construct pipelines fluently, there are various utility methods provided with @FluentPipeline@. For example, give the @pipe@ constructed in the previous example:
+At the end of line 3, @pipe@ is a @FluentPipeline@ that will determine the name of the vertice's that vertex 1 knows. Beyond being able to easily construct pipelines, there are various utility methods provided with @FluentPipeline@. For example, give the @pipe@ constructed in the previous example:
 
 ```java
 pipe.next() // the next String name in the pipe
@@ -45,7 +45,7 @@ new FluentPipeline(g.getVertex(1)).out("knows").property("name").filter(new Abst
 });
 ```
 
-In short, an @AbstractPipeClosure@ is constructed on the fly with the abstract @compute()@ method defined inline. Of course, the last statement simply returns the @FluentPipeline@ and thus, more pipes can be appended as demonstrated below which determines what was created by vertex 1's friends whose names start with 'j'.
+In short, an @AbstractPipeClosure@ is constructed on the fly with the abstract @compute()@ method defined inline. Of course, the last statement simply returns the @FluentPipeline@ and thus, more pipes can be appended as demonstrated below. The example below traverses to those things that were created by vertex 1's friends whose names start with 'j'.
 
 ```java
 new FluentPipeline(g.getVertex(1)).out("knows").property("name").filter(new AbstractPipeClosure<Boolean, Pipe>() {
@@ -55,7 +55,7 @@ new FluentPipeline(g.getVertex(1)).out("knows").property("name").filter(new Abst
 }).back(2).out("created");
 ```
 
-Note that this verbosity is contained by Pipes-based languages like Gremlin (based on "Groovy":http://groovy.codehaus.org/):
+Note that this verbosity is greatly controlled by Pipes-based languages like Gremlin (based on "Groovy":http://groovy.codehaus.org/):
 
 ```groovy
 g.v(1).out('knows').name.filter{it.startsWith('j')}.back(2).out('created')
@@ -63,4 +63,4 @@ g.v(1).out('knows').name.filter{it.startsWith('j')}.back(2).out('created')
 
 h2. Conclusion
 
-@FluentPipeline@ makes it easy to construct complicated pipelines using the fluent pattern. Pipes-based languages like "Gremlin":http://gremlin.tinkerpop.com make heavy use of this class. For developers wanting a pure Java environment for constructing and evaluating pipeline expressions, @FluentPipeline@ is a great utility. However, given the verbosity of the in-line @PipeClosure@ construction, making use of a JVM language that has anonymous/lambda functions or closures makes good sense.
+@FluentPipeline@ makes it easy to construct complicated pipelines using the fluent pattern. Pipes-based languages like "Gremlin":http://gremlin.tinkerpop.com make heavy use of this class. For developers wanting a pure Java environment for constructing and evaluating pipeline expressions, @FluentPipeline@ is a great utility. However, given the verbosity of the in-line @PipeClosure@ construction, making use of a "JVM language":http://en.wikipedia.org/wiki/List_of_JVM_languages that has anonymous/lambda functions or closures makes good sense.
