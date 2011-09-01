@@ -55,7 +55,7 @@ new FluentPipeline(g.getVertex(1)).out("knows").property("name").filter(new Abst
 }).back(2).out("created");
 ```
 
-Note that this verbosity is contained by Pipes-based languages like Gremlin (based on Groovy):
+Note that this verbosity is contained by Pipes-based languages like Gremlin (based on "Groovy":http://groovy.codehaus.org/):
 
 ```groovy
 g.v(1).out('knows').name.filter{it.startsWith('j')}.back(2).out('created')
