@@ -49,6 +49,8 @@ for(String friendName : pipeline) {
   ** Pipe SubTypes
     *** [[MetaPipes]]
     *** Branch Pipes
+  ** Pipe Utilities
+    *** [[FluentPipeline]]
 * Advanced Concepts
   ** [[Creating a Pipe]]
   ** [[Transformation Paths]]
