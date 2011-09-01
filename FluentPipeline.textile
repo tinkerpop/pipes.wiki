@@ -52,7 +52,7 @@ pipeline.start(g.getVertex(1)).out("knows").property("name").filter(new Abstract
   public Boolean compute(Object... objects) {
     return ((String) objects[0]).startsWith("j");
   }
-}).back(2).outE('created');
+}).back(2).out("created");
 ```
 
 h2. Conclusion
