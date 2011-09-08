@@ -4,27 +4,27 @@ A common Pipes pattern is the filtering of objects. A filter-based pipe will con
 
 h2. Generic Filter Pipe
 
-The generic filter pipe is @FilterClosurePipe@. A @FilterClosurePipe@ takes a @PipeClosure@ (see [[Pipe Types]]) that computes on @S@ and either emits it or not. An example @PipeClosure@ is provided below:
+The generic filter pipe is @FilterFunctionPipe@. A @FilterFunctionPipe@ takes a @PipeFunction@ (see [[Pipe Types]]) that computes on @S@ and either emits it or not. An example @PipeFunction@ is provided below:
 
 ```java
-public class CharCountPipeClosure extends AbstractPipeClosure<Boolean,Pipe> {
+public class CharCountPipeFunction extends AbstractPipeFunction<String,Boolean> {
   
   private final int number;
   
-  public CharCountPipeClosure(int number) {
+  public CharCountPipeFunction(int number) {
     this.number = number;
   }
 
-  public Boolean compute(Object... objects) {
-     return ((String)objects[0]).length() == this.number;
+  public Boolean compute(String argument) {
+     return argument.length() == this.number;
   }
 }
 ```
 
-When put in the context of a @TransformClosurePipe@, the code looks as follows:
+When put in the context of a @FilterFunctionPipe@, the code looks as follows:
 
 ```java
-Pipe<String, String> pipe = new FilterClosurePipe<String>(new CharCountPipeClosure(4));
+Pipe<String, String> pipe = new FilterFunctionPipe<String>(new CharCountPipeFunction(4));
 pipe.setStarts(Arrays.asList("tell", "me", "your", "name"));
 // the results of the iteration are: "tell", "your", "name"
 ```
