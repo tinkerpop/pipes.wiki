@@ -11,15 +11,12 @@ There are 4 types of pipes.
 
 The packaging of Pipes is set up such that there is a @transform@, @filter@, @sideeffect@, and @branch@ package. All pipes are instances of one of these 4 types. Moreover, each type has a special "closure"-version known as a @XXXClosurePipe@. For example: @TransformClosurePipe@, @FilterClosurePipe@, and @SideEffectClosurePipe@. These pipes are discussed in their respective sections of the documentation. However, the general description of a @PipeClosure@ is presented here.
 
-h2. Pipe Closures
+h2. Pipe Function
 
-A "closure":http://en.wikipedia.org/wiki/Closure_(computer_science) is a function that when put within  a second function, is said to "close" the second function. In essence, its a way to make the second function dynamic as the closure provides its "meat."
-
-Pipes has an interface called @PipeClosure<T,P extends Pipe>@ that has the following methods:
+Pipes has an interface called @PipeFunction<A,B>@ that has the following methods:
 
 ```java
-public T compute(Object... parameters);
-public void setPipe(P hostPipe);
+public B compute(A argument);
 ```
 
-A pipe that takes a @PipeClosure@ will use the provided @compute()@ method at a particular point according to the semantics of the pipe. Thus, the JavaDoc of such pipes will articulate the meaning/use of the provided @PipeClosure@. By providing a @P@ @hostPipe@, the @PipeClosure@ can have access to methods provided by the @hostPipe@ that may be useful during the computation. Finally, note that @AbstractPipeClosure@ provides a basic implementation of @setPipe()@ that covers most use cases.
+A pipe that takes a @PipeFunction@ will use the provided @compute()@ method at a particular point according to the semantics of the pipe. Thus, the JavaDoc of such pipes will articulate the meaning/use of the provided @PipeFunction@.
