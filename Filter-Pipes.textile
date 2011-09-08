@@ -7,7 +7,7 @@ h2. Generic Filter Pipe
 The generic filter pipe is @FilterFunctionPipe@. A @FilterFunctionPipe@ takes a @PipeFunction@ (see [[Pipe Types]]) that computes on @S@ and either emits it or not. An example @PipeFunction@ is provided below:
 
 ```java
-public class CharCountPipeFunction extends AbstractPipeFunction<String,Boolean> {
+public class CharCountPipeFunction implements PipeFunction<String,Boolean> {
   
   private final int number;
   
