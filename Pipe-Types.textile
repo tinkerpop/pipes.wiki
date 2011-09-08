@@ -9,7 +9,7 @@ There are 4 types of pipes.
     ** @SideEffectPipe<S,T> extends Pipe<S,S>@
   # *Branch*: take an object and select any number of paths to send it down.
 
-The packaging of Pipes is set up such that there is a @transform@, @filter@, @sideeffect@, and @branch@ package. All pipes are instances of one of these 4 types. Moreover, each type has a special "closure"-version known as a @XXXClosurePipe@. For example: @TransformClosurePipe@, @FilterClosurePipe@, and @SideEffectClosurePipe@. These pipes are discussed in their respective sections of the documentation. However, the general description of a @PipeClosure@ is presented here.
+The packaging of Pipes is set up such that there is a @transform@, @filter@, @sideeffect@, and @branch@ package. All pipes are instances of one of these 4 types. Moreover, each type has a special "function"-version known as a @XXXFunctionPipe@. For example: @TransformFunctionPipe@, @FilterFunctionPipe@, and @SideEffectFunctionPipe@. These pipes are discussed in their respective sections of the documentation. However, the general description of a @PipeFunction@ is presented next.
 
 h2. Pipe Function
 
