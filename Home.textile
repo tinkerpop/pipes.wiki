@@ -51,9 +51,6 @@ for(Integer number : pipeline) {
   ** Pipe SubTypes
     *** [[MetaPipes]]
     *** Branch Pipes
-  ** Pipe Utilities
-    *** [[FluentPipeline]]
-    *** [[PipesPipeline]]
 * Advanced Concepts
   ** [[Creating a Pipe]]
   ** [[Transformation Paths]]
