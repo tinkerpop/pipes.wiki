@@ -1,8 +1,8 @@
 !https://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-logo.png!
 
-Pipes is a "dataflow":http://en.wikipedia.org/wiki/Dataflow_programming framework using "process graphs":http://en.wikipedia.org/wiki/Kahn_process_networks. A process graph is composed of @Pipe@ vertices connected by communication edges. A @Pipe@ implements a simple computational step that can be composed with other @Pipe@ objects to create a larger computation. Larger computations form a process graph. Such graphs allow for the splitting, merging, looping, and in general, the transformation of data from input to output. 
+Pipes is a "dataflow":http://en.wikipedia.org/wiki/Dataflow_programming framework using "process graphs":http://en.wikipedia.org/wiki/Kahn_process_networks. A process graph is composed of @Pipe@ vertices connected by communication edges. A @Pipe@ implements a simple computational step that can be composed with other @Pipe@ objects to create a larger computation. Such data flow graphs allow for the splitting, merging, looping, and in general, the transformation of data from input to output. 
 
-There are numerous Pipe classes that come with the main Pipes distribution. Understanding what each Pipe does and how to use them in concert with one another is the hurdle when developing with Pipes. However, once a good understanding of each Pipe exists, then using the framework is straightforward. In general, the best way to learn about all the Pipes provided is through the project JavaDoc. 
+There are numerous Pipe classes that come with the main Pipes distribution. Once a good understanding of each Pipe accomplished, then using the framework is straightforward. In general, the best way to learn about all the Pipes provided is through the project JavaDoc. 
 
 Please join the Gremlin users group at "http://groups.google.com/group/gremlin-users":http://groups.google.com/group/gremlin-users for all "TinkerPop":http://tinkerpop.com related discussions.
 
@@ -27,14 +27,17 @@ For non-Maven users, *download the requisite jar*:
 * "http://tinkerpop.com/maven2/com/tinkerpop/pipes/0.8/pipes-0.8.jar":http://tinkerpop.com/maven2/com/tinkerpop/pipes/0.8/pipes-0.8.jar
 
 ```java
-TinkerGraph graph = TinkerGraphFactory.createTinkerGraph();
-Pipe<Vertex,Vertex> pipe1 = new OutPipe("knows");
-Pipe<Vertex,String> pipe2 = new PropertyPipe("name");
-Pipe<Vertex,String> pipeline = new Pipeline<Vertex,String>(pipe1, pipe2);
-pipeline.setStarts(new SingleIterator<Vertex>(graph.getVertex(1)));
-for(String friendName : pipeline) {
-  System.out.println(friendName);
+Pipe<String,String> pipe1 = new RemoveCharacterPipe("o");
+Pipe<String,Integer> pipe2 = new CountCharactersPipe();
+Pipe<String,Integer> pipeline = new Pipeline<String,Integer>(pipe1, pipe2);
+pipeline.setStarts(Arrays.asList("marko","josh","peter"));
+for(Integer number : pipeline) {
+  System.out.println(number);
 }
+
+4
+3
+5
 ```
 
 ==<hr/>==
