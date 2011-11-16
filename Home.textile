@@ -53,6 +53,7 @@ for(Integer number : pipeline) {
     *** Branch Pipes
   ** Pipe Utilities
     *** [[FluentPipeline]]
+    *** [[PipesPipeline]]
 * Advanced Concepts
   ** [[Creating a Pipe]]
   ** [[Transformation Paths]]
