@@ -54,7 +54,6 @@ for(Integer number : pipeline) {
 * Advanced Concepts
   ** [[Creating a Pipe]]
   ** [[Transformation Paths]]
-  ** [[Using Pipes to Traverse Graphs]]
 * Conclusion
   ** [[Acknowledgments]]
   ** [[Release Notes]]
