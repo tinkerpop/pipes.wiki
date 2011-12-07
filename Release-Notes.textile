@@ -1,4 +1,4 @@
-All releases can be accessed through the TinkerPop Maven2 repository identified below.
+All releases can be accessed through the "TinkerPop":http://tinkerpop.com Maven2 repository identified below.
 
 ```xml
 <repository>
@@ -7,6 +7,30 @@ All releases can be accessed through the TinkerPop Maven2 repository identified 
   <url>http://tinkerpop.com/maven2</url>
 </repository>
 ```
+
+==<hr/>==
+
+!https://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-sink-pipe.png!
+
+h3. Version 0.9 (Sink -- December 7, 2011)
+
+```xml
+<dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>pipes</artifactId>
+  <version>0.9</version>
+</dependency>
+```
+
+Pipes 0.9 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/pipes/0.9/api/
+
+* Removed all "Blueprints":http://blueprints.tinkerpop.com graph related dependencies
+* Renamed @UniquePathFilterPipe@ to @CyclicPathFilterPipe@
+* Renamed and removed numerous methods in @FluentPipeline@ to make DSL construction more concise
+* Updated @LoopPipe@ to support emit functionality via @PipeFunction@
+* Added @StorePipe@ to lazily save objects to provided collection
+* Added function support to @DeduplicateFilterPipe@
+
 ==<hr/>==
 
 !https://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-cleaner-pipe.png!
@@ -20,6 +44,8 @@ h3. Version 0.8 (Cleaner -- September 18, 2011)
   <version>0.8</version>
 </dependency>
 ```
+
+Pipes 0.8 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/pipes/0.8/api/
 
 * @SideEffectPipe@ now has signature of @<S,T>@ instead of @<S,E,T>@
 * @GroupCountFunctionPipe@ has signature of @<S,K>@ to denote the key of its @Map<K,Number>@ side-effect
