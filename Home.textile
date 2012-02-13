@@ -41,6 +41,8 @@ for(Integer number : pipeline) {
 5
 ```
 
+"On the Nature of Pipes":http://markorodriguez.com/2011/08/03/on-the-nature-of-pipes/ (*Graphical Presentation of the Pipe Mechanics*)
+
 ==<hr/>==
 
 * Basic Concepts
