@@ -1,14 +1,3 @@
-All releases can be accessed through the "TinkerPop":http://tinkerpop.com Maven2 repository identified below.
-
-```xml
-<repository>
-  <id>tinkerpop-repository</id>
-  <name>TinkerPop Maven2 Repository</name>
-  <url>http://tinkerpop.com/maven2</url>
-</repository>
-```
-==<hr/>==
-
 h2. Pipes 1.X
 
 !https://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-pipes.png!
