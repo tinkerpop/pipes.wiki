@@ -12,6 +12,8 @@ h3. Version 1.0 (Pipes -- February 28, 2012)
 </dependency>
 ```
 
+Pipes 1.0 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/pipes/1.0/api/
+
 * Added @SelectPipe@ to select the objects of named steps from a pipeline
 * Separated @Row@ from @Table@ so it can be reused by other pipes (e.g. @SelectPipe@)
 * Heavily reworked @PipesFluentPipeline@ JavaDoc to make it a single point of reference
