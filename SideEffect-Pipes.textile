@@ -7,11 +7,11 @@ h2. Generic SideEffect Pipe
 The generic side-effect pipe is @SideEffectFunctionPipe@. A @SideEffectFunctionPipe@ takes a @PipeFunction@ (see [[Pipe Types]]) that computes on @S@ and emits @S@. However, the provided @PipeFunction@ provides a side-effect computation. An example @PipeFunction@ is provided below:
 
 ```java
-public class CharTotalPipeFunction implements PipeFunction<String, int> {
+public class CharTotalPipeFunction implements PipeFunction<String, Integer> {
   
-  private final int count;
+  private final Integer count;
   
-  public CharCountPipeFunction(int count) {
+  public CharCountPipeFunction(Integer count) {
     this.count = count;
   }
 
