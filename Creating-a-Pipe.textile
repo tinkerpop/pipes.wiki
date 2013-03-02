@@ -1,13 +1,13 @@
 [[https://github.com/tinkerpop/pipes/raw/master/doc/images/plumber-3.png]]
 
-The pipes that come prepackaged with Pipes are not sufficient for every use case. In many situations, it will be necessary to create a pipe that will solve a particular mapping from an input to an output. An easy way to accomplish this is via the respective @XXXClosurePipe@ and @PipeClosure@ implementation. However, it is possible to write a specific pipe without using @XXXClosurePipe@-based pipes.
+The pipes that come prepackaged with Pipes are not sufficient for every use case. In many situations, it will be necessary to create a pipe that will solve a particular mapping from an input to an output. An easy way to accomplish this is via the respective @XXXFunctionPipe@ and @PipeFunction@ implementation. However, it is possible to write a specific pipe without using @XXXFunctionPipe@-based pipes.
 
 h2. Transform-Based Pipe with AbstractPipe
 
 Pipes make it easy to create new pipes with the @AbstractPipe@ class. In @AbstractPipe@, there is a single method that needs to be implemented: @AbstractPipe.processNextStart()@. The example below demonstrates the internals of a simple pipe that maps a string to the number of characters contained in that string.
 
 ```java
-public class WordLengthPipe extends AbstractPipe<String, Integer> {
+public class WordLengthPipe extends AbstractPipe<String, Integer> implements TransformPipe<String,Integer> {
   public Integer processNextStart() {
     String start = this.starts.next();
     return start.length();
