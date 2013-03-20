@@ -6,6 +6,29 @@ h2. Pipes 2.y.z
 
 !https://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-2.png!
 
+h3. Version 2.3.0 (March 19, 2013)
+
+```xml
+<dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>pipes</artifactId>
+  <version>2.3.0</version>
+</dependency>
+```
+
+* Breaking API change with @GroupByReducePipe@ -- @Iterator<V>@ is now @List<V>@
+* Fixed a bug in @GroupByReducePipe@ when @LoopPipe@ is used in conjunction
+* Minor speed improvement to path calculations
+* Moved @IdentityPipe@ to root package as it is not a @TransformPipe@
+* Added @<S,E>@ typing to @TransformPipe@ interface and updated respective pipe implementations
+* @ExceptFilterPipe@ and @RetainFilterPipe@ support @String[]@ of named steps to reference as collection
+* Added sub-interfaces of @LazySideEffectPipe@ and @GreedySideEffectPipe@ to specify when sideeffect is ready
+* Made @Row.getColumnNames()@ public
+* Better support for indexing @AsPipes@ within a @MetaPipe@ in @FluentUtility@
+* Added @TransformPipe.Order@ enums for ordering specifications in @OrderPipe@ and @OrderMapPipe@
+* Added @OrderMapPipe@ to sort a map given a @PipeFunction@ and then emit map keys
+* Added @ShufflePipe@ to gather up all objects then randomize their output
+
 h3. Version 2.2.0 (December 19, 2012)
 
 ```xml
