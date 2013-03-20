@@ -20,7 +20,8 @@ Pipes WikiDocs: "2.3.0":http://tinkerpop.com/docs/wikidocs/pipes/2.3.0/Home.html
 Non-Maven users can get the raw jars from Apache's "Central Repository":http://search.maven.org/#browse%7C1398694123.
 
 ```java
-Pipe<String,Integer> pipeline = new Pipeline<String,Integer>(new RemoveCharacterPipe("o"), 
+Pipe<String,Integer> pipeline = new Pipeline<String,Integer>(
+  new RemoveCharacterPipe("o"), 
   new CountCharactersPipe());
 pipeline.setStarts(Arrays.asList("marko","josh","peter"));
 for(Integer number : pipeline) {
