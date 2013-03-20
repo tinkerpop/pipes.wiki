@@ -2,7 +2,7 @@
 
 There are 4 types of pipes.
   # *Transform*: take an object of type @S@ and emit an object of type @E@.
-    ** @Pipe<S,E>@
+    ** @TransformPipe<S,E> extends Pipe<S,E>@
   # *Filter*: take an object of type @S@ and either emit it or not.
     ** @FilterPipe<S> extends Pipe<S,S>@
   # *Side-Effect*: take an object of type @S@, perform some computation, emit the same object.
