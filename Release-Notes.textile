@@ -6,7 +6,7 @@ h2. Pipes 2.y.z
 
 !https://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-2.png!
 
-h3. Version 2.3.0 (March 19, 2013)
+h3. Version 2.3.0 (March 20, 2013)
 
 ```xml
 <dependency>
@@ -28,6 +28,8 @@ h3. Version 2.3.0 (March 19, 2013)
 * Added @TransformPipe.Order@ enums for ordering specifications in @OrderPipe@ and @OrderMapPipe@
 * Added @OrderMapPipe@ to sort a map given a @PipeFunction@ and then emit map keys
 * Added @ShufflePipe@ to gather up all objects then randomize their output
+
+==<hr/>==
 
 h3. Version 2.2.0 (December 19, 2012)
 
