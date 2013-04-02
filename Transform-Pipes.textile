@@ -21,3 +21,4 @@ Pipe<String,Integer> pipe = new TransformFunctionPipe<String,Integer>(new NumCha
 pipe.setStarts(Arrays.asList("tell", "me", "your", "name"));
 // the results of the iteration are: 4, 2, 4, 4
 ```
+
