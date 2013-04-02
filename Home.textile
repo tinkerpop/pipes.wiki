@@ -49,7 +49,6 @@ for(Integer number : pipeline) {
 * Advanced Concepts
   ** [[Creating a Pipe]]
   ** [[Transformation Paths]]
-  ** [[Type Casting]]
 * Conclusion
   ** [[Acknowledgments]]
   ** [[Release Notes]]
