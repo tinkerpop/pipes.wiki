@@ -55,4 +55,4 @@ for(Integer number : pipeline) {
 
 ==<hr/>==
 
-fn1. Pipes documentation is up to date with the current Pipes "codebase":http://github.com/tinkerpop/pipes/tree/master, not with the latest Pipes "release":http://github.com/tinkerpop/pipes/downloads.
+fn1. Pipes documentation is up to date with the current Pipes "codebase":http://github.com/tinkerpop/pipes/tree/master, not with the latest Pipes release.
