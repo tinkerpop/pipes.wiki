@@ -17,7 +17,7 @@ Pipes WikiDocs: "2.3.0":http://tinkerpop.com/docs/wikidocs/pipes/2.3.0/Home.html
 </dependency>
 ```
 
-Non-Maven users can get the raw jars from Apache's "Central Repository":http://search.maven.org/#browse%7C1398694123.
+Non-Maven users can get the raw release jars from Apache's "Central Repository":http://maven.org.  Snapshots can be obtained from "Sonatype":https://oss.sonatype.org/content/repositories/snapshots/  (see "Maven Repositories":https://github.com/tinkerpop/homepage/wiki/Maven-Repositories for more information).
 
 ```java
 Pipe<String,Integer> pipeline = new Pipeline<String,Integer>(
